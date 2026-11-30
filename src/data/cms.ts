@@ -19,8 +19,8 @@ export const SEED_CMS: CmsHomepageConfig = {
       en: 'Architectural Craft in Still Form',
     },
     subheadline: {
-      id: 'Tailoring kontemporer berakar pada tenun lurik ATBM Klaten, sutra alam Garut, dan pewarnaan kulit kayu soga.',
-      en: 'Contemporary tailoring rooted in hand-loomed Klaten lurik, Garut raw silk, and natural soga bark dye.',
+      id: 'Tailoring kontemporer berakar pada tenun lurik ATBM Klaten, sutra alam Garut, dan pewarnaan kulit kayu soga yang dirakit untuk keseharian tropis.',
+      en: 'Contemporary tailoring rooted in hand-loomed Klaten lurik, Garut raw silk, and natural soga bark dye constructed for humid urban life.',
     },
     ctaLabel: {
       id: 'Lihat Koleksi Musim Ini',
@@ -36,8 +36,8 @@ export const SEED_CMS: CmsHomepageConfig = {
       en: 'From Hand-Spun Thread to Measured Form',
     },
     body: {
-      id: 'Setiap gulungan lurik ATBM ditenun perlahan di Klaten dengan ketegangan tangan penenun, dipadukan sutra alam Garut tanpa pemutih kimia dan kulit sapi samak nabati Jawa Timur yang menua bersama pemakainya.',
-      en: 'Each bolt of ATBM lurik is woven slowly by hand in Klaten, paired with unbleached Garut wild silk and East Javanese vegetable-tanned calfskin finished to age quietly with wear.',
+      id: 'Setiap koleksi dimulai jauh sebelum meja pola. Kain kami datang dari alat tenun kayu bukan mesin di Klaten, bak rebusan kulit kayu soga, kebun sutra liar Garut, serta penyamakan kulit nabati di Jawa Timur. Kecepatan kerja tangan menentukan sifat bahan yang kami bawa ke ruang jahit.',
+      en: 'Every seasonal garment begins well before the cutting table. Our fabrics originate on non-mechanized Klaten looms, shaded soga bark dye vats, small Garut silk farms, and botanical tanneries in East Java. Each regional pace shapes how the finished silhouette sits.',
     },
     materialCaption: {
       id: 'Makro Tenun Lurik ATBM · Pewarna Soga Alami · Katun Organik 340 gsm',
@@ -51,8 +51,8 @@ export const SEED_CMS: CmsHomepageConfig = {
       en: 'Five Anchor Silhouettes',
     },
     body: {
-      id: 'Karya terpilih yang merangkum proporsi bahu, lipitan celana, dan tata lapis kain Atelier Jakarta.',
-      en: 'Selected pieces defining the shoulder architecture, trouser drape, and material dialogue of our Jakarta atelier.',
+      id: 'Lima busana utama yang menandai proporsi bahu beskap, kelonggaran lipit celana, dan dialog tekstur koleksi AW26 Jakarta.',
+      en: 'Five anchor garments defining our beskap shoulder line, double trouser pleats, and seasonal texture pairing in Jakarta.',
     },
   },
   silhouetteAct: {
@@ -60,7 +60,7 @@ export const SEED_CMS: CmsHomepageConfig = {
       id: 'Siluet dalam Ruang Arsitektural',
       en: 'Silhouettes in Architectural Space',
     },
-    plateIds: ['look-01', 'look-02'],
+    plateIds: ['look-01', 'look-02', 'look-03'],
   },
   atelierClose: {
     title: {
@@ -68,8 +68,8 @@ export const SEED_CMS: CmsHomepageConfig = {
       en: 'Constructed for Quiet Longevity',
     },
     body: {
-      id: 'Tinjau catatan asal serat, ukuran terperinci tiap potongan, serta panduan perawatan kain alami di ruang arsip kami.',
-      en: 'Review fiber provenance notes, exact garment measurements, and long-term care guidance across the seasonal archive.',
+      id: 'Pewarna nabati serta serat katun atau sutra tanpa pemutih melembut perlahan mengikuti gerak pemakainya. Di ruang pas Jakarta, kami menyimpan arsip ukuran pola, cadangan kain perca untuk tambalan, serta kancing tanduk pengganti agar tiap potong pakaian tetap terawat lintas musim.',
+      en: 'Botanical bark dyes and unbleached cotton or silk fibers settle gradually around daily movement. Our Jakarta fitting room keeps pattern records, archival mending bolts, and spare buffalo horn buttons so garments remain wearable across seasons.',
     },
     ctaLabel: {
       id: 'Lihat Koleksi Musim Ini',

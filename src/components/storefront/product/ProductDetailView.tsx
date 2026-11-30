@@ -2,6 +2,7 @@
 
 import { BookmarkSimple, MagnifyingGlassPlus, Ruler } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useMemo, useRef, useState } from 'react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
@@ -11,6 +12,13 @@ import { SegmentedControl } from '@/components/ui/InteractiveControls';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PriceTag, StatusBadge } from '@/components/ui/Feedback';
 import { ModalDialog } from '@/components/ui/Overlays';
+import {
+  DURATIONS,
+  EASE_OUT_EDITORIAL,
+  ERROR_SHAKE_KEYFRAMES,
+  SPRING_PILL,
+  SPRING_TACTILE,
+} from '@/lib/motion';
 import {
   addToCartAction,
   toggleWishlistAction,
@@ -49,6 +57,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
   const [selectedColorCode, setSelectedColorCode] = useState<string>('');
   const [selectedSize, setSelectedSize] = useState<GarmentSize | null>(null);
   const [sizeReminder, setSizeReminder] = useState(false);
+  const [sizeShakeTick, setSizeShakeTick] = useState(0);
   const [stockError, setStockError] = useState<string | null>(null);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [measureUnit, setMeasureUnit] = useState<'cm' | 'in'>('cm');
@@ -56,6 +65,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
   const [mobileSlideIndex, setMobileSlideIndex] = useState(0);
 
   const firstAvailableSizeRef = useRef<HTMLButtonElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
 
   if (!hydrated && !product) {
     return (
@@ -132,6 +142,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
     setStockError(null);
     if (!effectiveSize) {
       setSizeReminder(true);
+      setSizeShakeTick((n) => n + 1);
       firstAvailableSizeRef.current?.focus();
       return;
     }
@@ -218,29 +229,38 @@ export function ProductDetailView({ slug }: { slug: string }) {
           </div>
 
           {/* Desktop Vertical Editorial Stack */}
-          <div className="hidden md:flex flex-col gap-5">
-            {galleryMedia.map((media, idx) => (
-              <button
-                key={media.id}
-                type="button"
-                onClick={() => setZoomMedia(media)}
-                aria-label={`${pick(media.alt)}: ${locale === 'en' ? 'Zoom image' : 'Perbesar foto'}`}
-                className="group relative bg-surface overflow-hidden text-left"
-              >
-                <AppImage
-                  src={media.src}
-                  alt={pick(media.alt)}
-                  width={media.width}
-                  height={media.height}
-                  priority={idx === 0 ? 'high' : 'default'}
-                  className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                />
-                <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-canvas/85 text-ink opacity-0 group-hover:opacity-100 transition-opacity">
-                  <MagnifyingGlassPlus size={16} weight="light" aria-hidden="true" />
-                </span>
-              </button>
-            ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeColorway?.code ?? 'default'}
+              initial={reducedMotion ? undefined : { opacity: 0.7 }}
+              animate={{ opacity: 1 }}
+              exit={reducedMotion ? undefined : { opacity: 0.7 }}
+              transition={{ duration: DURATIONS.hover, ease: EASE_OUT_EDITORIAL }}
+              className="hidden md:flex flex-col gap-5"
+            >
+              {galleryMedia.map((media, idx) => (
+                <button
+                  key={media.id}
+                  type="button"
+                  onClick={() => setZoomMedia(media)}
+                  aria-label={`${pick(media.alt)}: ${locale === 'en' ? 'Zoom image' : 'Perbesar foto'}`}
+                  className="group relative bg-surface overflow-hidden text-left"
+                >
+                  <AppImage
+                    src={media.src}
+                    alt={pick(media.alt)}
+                    width={media.width}
+                    height={media.height}
+                    priority={idx === 0 ? 'high' : 'default'}
+                    className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-canvas/85 text-ink opacity-0 group-hover:opacity-100 transition-opacity">
+                    <MagnifyingGlassPlus size={16} weight="light" aria-hidden="true" />
+                  </span>
+                </button>
+              ))}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Right: Sticky Purchase Column */}
@@ -262,27 +282,37 @@ export function ProductDetailView({ slug }: { slug: string }) {
                 {product.colorways.map((cw) => {
                   const active = cw.code === activeColorway.code;
                   return (
-                    <button
+                    <motion.button
                       key={cw.code}
                       type="button"
                       role="radio"
                       aria-checked={active}
                       aria-label={pick(cw.label)}
+                      whileTap={reducedMotion ? undefined : { scale: 0.92 }}
+                      transition={SPRING_TACTILE}
                       onClick={() => {
                         setSelectedColorCode(cw.code);
                         setSelectedSize(null);
                       }}
                       className={clsx(
-                        'min-w-11 min-h-11 flex items-center justify-center rounded-full border transition-colors',
-                        active ? 'border-accent' : 'border-transparent hover:border-control'
+                        'relative min-w-11 min-h-11 flex items-center justify-center rounded-full border transition-colors',
+                        active ? 'border-transparent' : 'border-transparent hover:border-control'
                       )}
                     >
+                      {active && (
+                        <motion.span
+                          layoutId="pdp-color-ring"
+                          transition={reducedMotion ? { duration: 0 } : SPRING_PILL}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full border border-accent"
+                        />
+                      )}
                       <span
                         aria-hidden="true"
-                        className="w-7 h-7 rounded-full border border-control"
+                        className="relative z-10 w-7 h-7 rounded-full border border-control"
                         style={{ backgroundColor: cw.hex }}
                       />
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -332,15 +362,23 @@ export function ProductDetailView({ slug }: { slug: string }) {
                         setStockError(null);
                       }}
                       className={clsx(
-                        'min-w-12 min-h-11 px-3.5 border rounded-[2px] text-xs font-medium transition-colors',
+                        'relative min-w-12 min-h-11 px-3.5 border rounded-[2px] text-xs font-medium transition-colors',
                         soldOut
                           ? 'border-line text-ink-muted/50 line-through bg-surface/50'
                           : isSelected
-                            ? 'bg-ink text-canvas border-ink'
+                            ? 'text-canvas border-ink'
                             : 'border-control text-ink hover:border-ink hover:bg-surface'
                       )}
                     >
-                      {variant.size}
+                      {isSelected && !soldOut && (
+                        <motion.span
+                          layoutId="pdp-size-pill"
+                          transition={reducedMotion ? { duration: 0 } : SPRING_PILL}
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-ink"
+                        />
+                      )}
+                      <span className="relative z-10">{variant.size}</span>
                     </button>
                   );
                 });
@@ -348,9 +386,15 @@ export function ProductDetailView({ slug }: { slug: string }) {
             </div>
 
             {sizeReminder && (
-              <p role="alert" className="text-xs text-danger font-medium">
+              <motion.p
+                key={sizeShakeTick}
+                role="alert"
+                animate={reducedMotion ? undefined : { x: ERROR_SHAKE_KEYFRAMES }}
+                transition={{ duration: 0.3 }}
+                className="text-xs text-danger font-medium"
+              >
                 {t('selectSizeReminder')}
-              </p>
+              </motion.p>
             )}
 
             {/* Factual Stock Readout */}
@@ -487,7 +531,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
             />
           </div>
 
-          <div className="overflow-x-auto border border-line">
+          <div className="overflow-x-auto nm-scroll border border-line">
             <table className="w-full text-left text-xs tabular-nums">
               <thead className="bg-surface text-ink-muted border-b border-line">
                 <tr>

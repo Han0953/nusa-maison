@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { MotionConfig } from 'motion/react';
+import { BrandIntroLoader } from '@/components/ui/BrandIntroLoader';
 import { DICTIONARY_EN, DICTIONARY_ID, type DictionaryKey } from '@/data/dictionary';
 import { localize } from '@/lib/i18n';
 import { persistCurrencyPreference, persistLocalePreference } from '@/lib/preferences';
@@ -186,6 +187,7 @@ export function AppProviders({
     <MotionConfig reducedMotion="user">
       <PreferencesContext.Provider value={prefValue}>
         <OverlayContext.Provider value={overlayValue}>
+          <BrandIntroLoader />
           {children}
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {announcement}

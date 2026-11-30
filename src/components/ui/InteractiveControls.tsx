@@ -4,7 +4,7 @@ import { CaretDown } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useId, useState, type ReactNode } from 'react';
-import { DURATIONS, EASE_OUT_EDITORIAL } from '@/lib/motion';
+import { DURATIONS, EASE_OUT_EDITORIAL, SPRING_PILL } from '@/lib/motion';
 
 export interface AccordionItemData {
   id: string;
@@ -92,6 +92,9 @@ export function SegmentedControl<T extends string>({
   onChange: (next: T) => void;
   compact?: boolean;
 }) {
+  const groupId = useId();
+  const reducedMotion = Boolean(useReducedMotion());
+
   return (
     <div
       role="radiogroup"
@@ -110,10 +113,18 @@ export function SegmentedControl<T extends string>({
             className={clsx(
               'relative rounded-[2px] text-xs font-medium tracking-[0.04em] transition-colors duration-150',
               compact ? 'px-2.5 py-1.5 min-h-9 min-w-10' : 'px-3 py-2 min-h-10 min-w-11',
-              active ? 'bg-ink text-canvas' : 'text-ink-muted hover:text-ink'
+              active ? 'text-canvas' : 'text-ink-muted hover:text-ink'
             )}
           >
-            {opt.label}
+            {active && (
+              <motion.span
+                layoutId={`${groupId}-pill`}
+                transition={reducedMotion ? { duration: 0 } : SPRING_PILL}
+                aria-hidden="true"
+                className="absolute inset-0 bg-ink rounded-[2px]"
+              />
+            )}
+            <span className="relative z-10">{opt.label}</span>
           </button>
         );
       })}

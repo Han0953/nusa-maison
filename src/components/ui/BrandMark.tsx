@@ -35,8 +35,8 @@ export function BrandWordmark({ compact = false }: { compact?: boolean }) {
       <span
         className={
           compact
-            ? 'font-serif text-[0.8125rem] sm:text-[0.95rem] tracking-[0.16em] sm:tracking-[0.26em] uppercase whitespace-nowrap'
-            : 'font-serif text-[1.05rem] sm:text-[1.15rem] tracking-[0.3em] uppercase whitespace-nowrap'
+            ? 'font-serif font-medium text-[0.8125rem] sm:text-[0.95rem] tracking-[0.18em] sm:tracking-[0.28em] uppercase whitespace-nowrap'
+            : 'font-serif font-medium text-[1.05rem] sm:text-[1.15rem] tracking-[0.32em] uppercase whitespace-nowrap'
         }
       >
         NUSA MAISON

@@ -2,9 +2,11 @@
 
 import { BookmarkSimple } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
+import { motion, useReducedMotion } from 'motion/react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
 import { PriceTag, StatusBadge } from '@/components/ui/Feedback';
+import { SPRING_TACTILE } from '@/lib/motion';
 import {
   getProductHoverMedia,
   getProductPrimaryMedia,
@@ -27,6 +29,7 @@ export function ProductCard({
   const hover = getProductHoverMedia(product);
   const totalStock = getProductTotalStock(product);
   const isSaved = state.wishlist.includes(product.id);
+  const reducedMotion = Boolean(useReducedMotion());
 
   return (
     <article className={clsx('group flex flex-col gap-3', className)}>
@@ -80,15 +83,25 @@ export function ProductCard({
         </div>
 
         {/* Wishlist Action (>= 44x44 touch target) */}
-        <button
+        <motion.button
           type="button"
+          whileTap={reducedMotion ? undefined : { scale: 0.9 }}
+          transition={SPRING_TACTILE}
           onClick={() => toggleWishlistAction(product.id)}
           aria-label={isSaved ? `${t('removeFromWishlist')}: ${pick(product.name)}` : `${t('saveToWishlist')}: ${pick(product.name)}`}
           aria-pressed={isSaved}
           className="absolute top-1.5 right-1.5 z-10 min-w-11 min-h-11 flex items-center justify-center rounded-[2px] bg-canvas/85 text-ink hover:bg-canvas transition-colors"
         >
-          <BookmarkSimple size={17} weight={isSaved ? 'fill' : 'light'} aria-hidden="true" />
-        </button>
+          <motion.span
+            key={isSaved ? 'saved' : 'unsaved'}
+            initial={reducedMotion ? undefined : { scale: 0.8 }}
+            animate={{ scale: 1 }}
+            transition={SPRING_TACTILE}
+            className="inline-flex items-center justify-center"
+          >
+            <BookmarkSimple size={17} weight={isSaved ? 'fill' : 'light'} aria-hidden="true" />
+          </motion.span>
+        </motion.button>
 
         {totalStock === 0 && (
           <div className="absolute bottom-2.5 left-2.5 z-10">

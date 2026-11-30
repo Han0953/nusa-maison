@@ -1,5 +1,6 @@
 'use client';
 
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { AppLink } from '@/components/adapters/AppLink';
 import { Button } from '@/components/ui/Button';
@@ -7,6 +8,7 @@ import { ErrorBanner, StatusBadge } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
 import { SegmentedControl } from '@/components/ui/InteractiveControls';
 import { MEDIA_MANIFEST } from '@/data/media-manifest';
+import { DURATIONS, EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { updateCmsAction, upsertLookbookAction, useDemoStore } from '@/lib/store';
 import type { CmsHomepageConfig, LookbookPlate } from '@/lib/types';
 import { cmsHomepageSchema } from '@/lib/validation';
@@ -22,6 +24,7 @@ export function AdminContentView() {
   const [editLang, setEditLang] = useState<'id' | 'en'>('id');
   const [error, setError] = useState<string | null>(null);
   const [savedFlag, setSavedFlag] = useState(false);
+  const reducedMotion = Boolean(useReducedMotion());
 
   if (!hydrated) {
     return <div className="h-64 bg-surface animate-pulse" />;
@@ -82,16 +85,25 @@ export function AdminContentView() {
       </div>
 
       {error && <ErrorBanner message={error} />}
-      {savedFlag && (
-        <StatusBadge
-          tone="success"
-          label={
-            locale === 'en'
-              ? 'Homepage and Lookbook edits published to active browser session.'
-              : 'Perubahan beranda dan Lookbook berhasil disimpan ke sesi storefront.'
-          }
-        />
-      )}
+      <AnimatePresence>
+        {savedFlag && (
+          <motion.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-4px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DURATIONS.hover, ease: EASE_OUT_EDITORIAL }}
+          >
+            <StatusBadge
+              tone="success"
+              label={
+                locale === 'en'
+                  ? 'Homepage and Lookbook edits published to active browser session.'
+                  : 'Perubahan beranda dan Lookbook berhasil disimpan ke sesi storefront.'
+              }
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Announcement Bar */}
       <section className="border border-line bg-elevated p-5 flex flex-col gap-4">

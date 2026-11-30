@@ -2,14 +2,14 @@
 
 import { BookmarkSimple, List, MagnifyingGlass, ShoppingBag } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AppLink } from '@/components/adapters/AppLink';
 import { useAppPathname } from '@/components/adapters/navigation';
 import { ThemeToggle } from '@/components/storefront/shell/ThemeToggle';
 import { BrandWordmark } from '@/components/ui/BrandMark';
 import { IconButton } from '@/components/ui/Button';
-import { SPRING_BADGE } from '@/lib/motion';
+import { SPRING_BADGE, SPRING_PILL } from '@/lib/motion';
 import { useDemoStore } from '@/lib/store';
 import { useOverlayUI, usePreferences } from '@/providers/AppProviders';
 
@@ -20,6 +20,7 @@ export function StorefrontHeader() {
   const { state } = useDemoStore();
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  const reducedMotion = Boolean(useReducedMotion());
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -88,13 +89,21 @@ export function StorefrontHeader() {
                     key={item.href}
                     href={item.href}
                     className={clsx(
-                      'text-xs tracking-[0.06em] uppercase py-2 border-b transition-colors duration-150',
+                      'relative text-xs tracking-[0.08em] uppercase py-2 transition-colors duration-150',
                       active
-                        ? 'text-ink border-accent font-medium'
-                        : 'text-ink-muted border-transparent hover:text-ink'
+                        ? 'text-ink font-medium'
+                        : 'text-ink-muted hover:text-ink'
                     )}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="storefront-nav-underline"
+                        transition={reducedMotion ? { duration: 0 } : SPRING_PILL}
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-accent"
+                      />
+                    )}
                   </AppLink>
                 );
               })}
@@ -146,9 +155,15 @@ export function StorefrontHeader() {
             >
               <BookmarkSimple size={19} weight="light" aria-hidden="true" />
               {wishlistCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-surface border border-control text-[10px] leading-none flex items-center justify-center text-ink tabular-nums">
+                <motion.span
+                  key={wishlistCount}
+                  initial={reducedMotion ? undefined : { transform: 'scale(0.84)' }}
+                  animate={{ transform: 'scale(1)' }}
+                  transition={SPRING_BADGE}
+                  className="absolute top-1.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-surface border border-control text-[10px] leading-none flex items-center justify-center text-ink tabular-nums"
+                >
                   {wishlistCount}
-                </span>
+                </motion.span>
               )}
             </button>
 

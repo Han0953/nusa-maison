@@ -1,11 +1,14 @@
 'use client';
 
+import { motion, useReducedMotion } from 'motion/react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
+import { EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { usePreferences } from '@/providers/AppProviders';
 
 export function AtelierView() {
   const { locale, t } = usePreferences();
+  const reducedMotion = Boolean(useReducedMotion());
 
   const materialStudies = [
     {
@@ -57,11 +60,11 @@ export function AtelierView() {
       {/* Header Split */}
       <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-line pb-14">
         <div className="lg:col-span-6 flex flex-col gap-5">
-          <p className="t-meta uppercase text-accent">NUSA MAISON · JAKARTA</p>
+          <p className="t-eyebrow text-accent">NUSA MAISON · JAKARTA</p>
           <h1 className="t-hero text-ink">
             {locale === 'en' ? 'Atelier & Material Notes' : 'Atelier & Asal Material'}
           </h1>
-          <p className="t-body text-ink-muted">
+          <p className="t-body t-dropcap text-ink-muted">
             {locale === 'en'
               ? 'NUSA MAISON is structured around slow cloth construction: unlined bound interior seams, natural horn and mother-of-pearl hardware, and patterns drafted to bridge tropical humidity with cool indoor climates.'
               : 'NUSA MAISON dibangun di atas disiplin konstruksi kain: jahitan dalam tanpa furing yang dibungkus bisban katun, kancing tanduk serta kerang alami, dan pola yang disesuaikan untuk iklim tropis maupun ruang sejuk.'}
@@ -92,11 +95,15 @@ export function AtelierView() {
       {/* Three Material Studies */}
       <section aria-label={locale === 'en' ? 'Material Studies' : 'Studi Material'} className="flex flex-col gap-16">
         {materialStudies.map((study, idx) => (
-          <article
+          <motion.article
             key={study.src}
+            initial={reducedMotion ? undefined : { opacity: 0, y: 20 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, ease: EASE_OUT_EDITORIAL }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
-            <div className={idx % 2 === 0 ? 'lg:col-span-7 bg-surface' : 'lg:col-span-7 lg:order-2 bg-surface'}>
+            <div className={idx % 2 === 0 ? 'lg:col-span-7 bg-surface overflow-hidden' : 'lg:col-span-7 lg:order-2 bg-surface overflow-hidden'}>
               <AppImage
                 src={study.src}
                 alt={study.alt}
@@ -106,10 +113,11 @@ export function AtelierView() {
               />
             </div>
             <div className={idx % 2 === 0 ? 'lg:col-span-5 flex flex-col gap-3' : 'lg:col-span-5 lg:order-1 flex flex-col gap-3'}>
+              <span className="t-index text-lg text-accent">0{idx + 1}</span>
               <h2 className="t-display text-ink">{study.title}</h2>
               <p className="t-body text-ink-muted">{study.body}</p>
             </div>
-          </article>
+          </motion.article>
         ))}
       </section>
 

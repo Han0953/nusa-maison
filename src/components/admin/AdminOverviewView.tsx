@@ -1,9 +1,11 @@
 'use client';
 
+import { motion, useReducedMotion } from 'motion/react';
 import { useMemo } from 'react';
 import { AppLink } from '@/components/adapters/AppLink';
 import { EmptyState, OrderStatusBadge, StatusBadge } from '@/components/ui/Feedback';
 import { formatMoney } from '@/lib/currency';
+import { EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { getLowStockVariants, getPublishedProducts } from '@/lib/repository';
 import { useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
@@ -11,6 +13,7 @@ import { usePreferences } from '@/providers/AppProviders';
 export function AdminOverviewView() {
   const { currency, locale, pick, t } = usePreferences();
   const { state, hydrated } = useDemoStore();
+  const reducedMotion = Boolean(useReducedMotion());
 
   const publishedProducts = useMemo(() => getPublishedProducts(state.products), [state.products]);
   const lowStock = useMemo(() => getLowStockVariants(state.products, 3), [state.products]);
@@ -95,12 +98,22 @@ export function AdminOverviewView() {
 
       {/* Real Computed Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {metrics.map((m) => (
-          <div key={m.label} className="border border-line bg-elevated p-4 flex flex-col gap-1.5">
-            <p className="text-xs text-ink-muted">{m.label}</p>
-            <p className="font-sans text-2xl font-semibold text-ink tabular-nums">{m.value}</p>
+        {metrics.map((m, idx) => (
+          <motion.div
+            key={m.label}
+            initial={reducedMotion ? undefined : { opacity: 0.4, transform: 'translateY(6px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            transition={{
+              duration: 0.18,
+              delay: reducedMotion ? 0 : idx * 0.025,
+              ease: EASE_OUT_EDITORIAL,
+            }}
+            className="border border-line bg-elevated p-4 sm:p-5 flex flex-col gap-1.5"
+          >
+            <p className="t-eyebrow text-ink-muted">{m.label}</p>
+            <p className="font-serif text-3xl font-normal text-ink tabular-nums">{m.value}</p>
             <p className="text-xs text-ink-muted tabular-nums">{m.sub}</p>
-          </div>
+          </motion.div>
         ))}
       </div>
 
@@ -125,7 +138,7 @@ export function AdminOverviewView() {
               }
             />
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto nm-scroll">
               <table className="w-full text-left text-xs tabular-nums">
                 <thead className="border-b border-line text-ink-muted">
                   <tr>

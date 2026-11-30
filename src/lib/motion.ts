@@ -22,6 +22,69 @@ export const SPRING_BADGE: Transition = {
   mass: 0.8,
 };
 
+export const SPRING_PILL: Transition = {
+  type: 'spring',
+  stiffness: 460,
+  damping: 34,
+  mass: 0.8,
+};
+
+export const SPRING_TACTILE: Transition = {
+  type: 'spring',
+  stiffness: 420,
+  damping: 26,
+};
+
+export const ERROR_SHAKE_KEYFRAMES = [0, -6, 6, -4, 4, 0];
+
+export function selectMenuVariants(openUpward: boolean, reducedMotion: boolean): Variants {
+  if (reducedMotion) {
+    return {
+      initial: { opacity: 0 },
+      animate: {
+        opacity: 1,
+        transition: { duration: DURATIONS.reducedFade, ease: 'easeOut' },
+      },
+      exit: {
+        opacity: 0,
+        transition: { duration: 0.1, ease: 'easeOut' },
+      },
+    };
+  }
+
+  const offset = openUpward ? 6 : -6;
+  return {
+    initial: { opacity: 0, transform: `translateY(${offset}px) scaleY(0.96)` },
+    animate: {
+      opacity: 1,
+      transform: 'translateY(0px) scaleY(1)',
+      transition: { duration: 0.17, ease: EASE_OUT_EDITORIAL },
+    },
+    exit: {
+      opacity: 0,
+      transform: `translateY(${offset}px) scaleY(0.96)`,
+      transition: { duration: 0.12, ease: EASE_OUT_EDITORIAL },
+    },
+  };
+}
+
+export function pageEnterVariants(reducedMotion: boolean): Variants {
+  if (reducedMotion) {
+    return {
+      initial: { opacity: 0.9 },
+      animate: { opacity: 1, transition: { duration: DURATIONS.reducedFade } },
+    };
+  }
+  return {
+    initial: { opacity: 0.5, transform: 'translateY(6px)' },
+    animate: {
+      opacity: 1,
+      transform: 'translateY(0px)',
+      transition: { duration: 0.2, ease: EASE_OUT_EDITORIAL },
+    },
+  };
+}
+
 export function drawerPanelVariants(
   side: 'left' | 'right' | 'bottom',
   reducedMotion: boolean

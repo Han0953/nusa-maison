@@ -2,6 +2,7 @@
 
 import { CaretDown } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useMemo, useRef, useState } from 'react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
@@ -9,6 +10,7 @@ import { useAppRouter } from '@/components/adapters/navigation';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, ErrorBanner, PriceTag } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
+import { DURATIONS, EASE_OUT_EDITORIAL, ERROR_SHAKE_KEYFRAMES } from '@/lib/motion';
 import { computeOrderPricing, enrichCartLines } from '@/lib/repository';
 import { placeOrderAction, setGiftPackagingAction, useDemoStore } from '@/lib/store';
 import type { DeliveryTier, PaymentMethod } from '@/lib/types';
@@ -35,10 +37,12 @@ export function CheckoutView() {
   const [appliedPromoCode, setAppliedPromoCode] = useState<string | undefined>(undefined);
   const [promoMessage, setPromoMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [errorShakeTick, setErrorShakeTick] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [summaryOpenMobile, setSummaryOpenMobile] = useState(false);
 
   const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = Boolean(useReducedMotion());
 
   const lines = useMemo(() => enrichCartLines(state), [state]);
   const pricing = useMemo(
@@ -108,6 +112,7 @@ export function CheckoutView() {
         }
       }
       setFieldErrors(nextErrors);
+      setErrorShakeTick((n) => n + 1);
       window.setTimeout(() => errorSummaryRef.current?.focus(), 20);
       return;
     }
@@ -243,7 +248,19 @@ export function CheckoutView() {
             </span>
             <PriceTag amount={pricing.total} className="font-medium text-ink" />
           </button>
-          {summaryOpenMobile && <div className="px-4 pb-4 border-t border-line">{orderSummaryBody}</div>}
+          <AnimatePresence initial={false}>
+            {summaryOpenMobile && (
+              <motion.div
+                initial={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                animate={reducedMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={{ duration: DURATIONS.accordion, ease: EASE_OUT_EDITORIAL }}
+                className="overflow-hidden"
+              >
+                <div className="px-4 pb-4 border-t border-line">{orderSummaryBody}</div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Left: Focused Checkout Form */}
@@ -256,7 +273,14 @@ export function CheckoutView() {
           </div>
 
           {errorCount > 0 && (
-            <div ref={errorSummaryRef} tabIndex={-1} className="outline-none">
+            <motion.div
+              key={errorShakeTick}
+              ref={errorSummaryRef}
+              tabIndex={-1}
+              animate={reducedMotion ? undefined : { x: ERROR_SHAKE_KEYFRAMES }}
+              transition={{ duration: 0.32 }}
+              className="outline-none"
+            >
               <ErrorBanner
                 message={
                   locale === 'en'
@@ -264,7 +288,7 @@ export function CheckoutView() {
                     : `Periksa kembali ${errorCount} kolom formulir yang ditandai di bawah.`
                 }
               />
-            </div>
+            </motion.div>
           )}
 
           {/* Step 1: Contact & Address */}
@@ -404,17 +428,27 @@ export function CheckoutView() {
               <span className="text-sm text-ink">{t('giftPackagingOption')}</span>
             </label>
 
-            {state.giftPackaging && (
-              <TextAreaField
-                label={t('giftNoteLabel')}
-                placeholder={t('giftNotePlaceholder')}
-                value={giftNote}
-                maxLength={160}
-                hint={`${giftNote.length} / 160`}
-                error={fieldErrors.giftNote}
-                onChange={(e) => setGiftNote(e.target.value)}
-              />
-            )}
+            <AnimatePresence initial={false}>
+              {state.giftPackaging && (
+                <motion.div
+                  initial={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                  animate={reducedMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                  exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                  transition={{ duration: DURATIONS.accordion, ease: EASE_OUT_EDITORIAL }}
+                  className="overflow-hidden"
+                >
+                  <TextAreaField
+                    label={t('giftNoteLabel')}
+                    placeholder={t('giftNotePlaceholder')}
+                    value={giftNote}
+                    maxLength={160}
+                    hint={`${giftNote.length} / 160`}
+                    error={fieldErrors.giftNote}
+                    onChange={(e) => setGiftNote(e.target.value)}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </section>
 
           {/* Step 3: Promo Code & Payment Simulation */}
@@ -440,36 +474,46 @@ export function CheckoutView() {
                 />
               </button>
 
-              {promoOpen && (
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-stretch gap-2">
-                    <label htmlFor="promo-code-input" className="sr-only">
-                      Promo code
-                    </label>
-                    <input
-                      id="promo-code-input"
-                      type="text"
-                      value={promoInput}
-                      onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
-                      placeholder={t('promoPlaceholder')}
-                      className="flex-1 min-h-11 px-3.5 bg-canvas border border-control rounded-[2px] text-sm uppercase"
-                    />
-                    <Button variant="secondary" onClick={handleApplyPromo}>
-                      {t('promoApply')}
-                    </Button>
-                  </div>
-                  {appliedPromoCode && (
-                    <p className="text-xs text-ok">
-                      {t('promoAppliedLabel')} {appliedPromoCode}
-                    </p>
-                  )}
-                  {promoMessage && (
-                    <p role="alert" className="text-xs text-danger">
-                      {promoMessage}
-                    </p>
-                  )}
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {promoOpen && (
+                  <motion.div
+                    initial={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    animate={reducedMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                    exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                    transition={{ duration: DURATIONS.accordion, ease: EASE_OUT_EDITORIAL }}
+                    className="overflow-hidden"
+                  >
+                    <div className="flex flex-col gap-2 pt-1">
+                      <div className="flex items-stretch gap-2">
+                        <label htmlFor="promo-code-input" className="sr-only">
+                          Promo code
+                        </label>
+                        <input
+                          id="promo-code-input"
+                          type="text"
+                          value={promoInput}
+                          onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                          placeholder={t('promoPlaceholder')}
+                          className="flex-1 min-h-11 px-3.5 bg-canvas border border-control rounded-[2px] text-sm uppercase"
+                        />
+                        <Button variant="secondary" onClick={handleApplyPromo}>
+                          {t('promoApply')}
+                        </Button>
+                      </div>
+                      {appliedPromoCode && (
+                        <p className="text-xs text-ok">
+                          {t('promoAppliedLabel')} {appliedPromoCode}
+                        </p>
+                      )}
+                      {promoMessage && (
+                        <p role="alert" className="text-xs text-danger">
+                          {promoMessage}
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Simulated Payment Method */}

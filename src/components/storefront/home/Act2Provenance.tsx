@@ -1,7 +1,9 @@
 'use client';
 
+import { clsx } from 'clsx';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
+import { PROVENANCE_STAGES } from '@/data/story-chapters';
 import { useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
 
@@ -12,20 +14,48 @@ export function Act2Provenance() {
 
   return (
     <section
+      id="bab-asal"
       aria-labelledby="act2-heading"
       className="relative border-b border-line bg-canvas"
     >
       <div className="nm-loom-seam-h h-px w-full bg-border-subtle origin-left" aria-hidden="true" />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14 py-16 sm:py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Sticky Narrative */}
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14 py-16 sm:py-24 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Sticky Chronicle Lead & Chapter Index */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-start gap-5">
+            <p className="t-eyebrow text-accent">
+              {locale === 'en' ? 'CHAPTER I · FIBER PROVENANCE' : 'BAB I · HULU MATERIAL'}
+            </p>
             <h2 id="act2-heading" className="t-display text-ink">
               {pick(provenanceAct.title)}
             </h2>
-            <p className="t-body text-ink-muted">{pick(provenanceAct.body)}</p>
+            <p className="t-body t-dropcap text-ink-muted">{pick(provenanceAct.body)}</p>
 
-            <div className="pt-2">
+            {/* 3-Stage Story Index */}
+            <nav
+              aria-label={locale === 'en' ? 'Origin chapters' : 'Tahapan asal bahan'}
+              className="w-full pt-4 mt-2 border-t border-line flex flex-col divide-y divide-line"
+            >
+              {PROVENANCE_STAGES.map((stage) => (
+                <a
+                  key={stage.roman}
+                  href={`#hulu-${stage.roman.toLowerCase()}`}
+                  className="group py-3 flex items-baseline justify-between gap-4 text-left hover:text-accent transition-colors duration-150"
+                >
+                  <span className="flex items-baseline gap-3 min-w-0">
+                    <span className="t-index text-lg text-accent w-5 shrink-0">{stage.roman}</span>
+                    <span className="text-xs sm:text-sm font-medium text-ink group-hover:text-accent truncate">
+                      {pick(stage.title)}
+                    </span>
+                  </span>
+                  <span className="text-[11px] text-ink-muted shrink-0 hidden sm:inline">
+                    {pick(stage.spec).split('·')[0]?.trim()}
+                  </span>
+                </a>
+              ))}
+            </nav>
+
+            <div className="pt-3">
               <AppLink
                 href="/atelier"
                 className="inline-flex items-center min-h-11 border-b border-accent text-sm font-medium text-ink hover:text-accent transition-colors"
@@ -33,64 +63,50 @@ export function Act2Provenance() {
                 {t('ctaProvenance')}
               </AppLink>
             </div>
-
-            {/* Secondary Provenance Studies */}
-            <div className="w-full pt-8 mt-4 border-t border-line grid grid-cols-2 gap-4">
-              <figure className="flex flex-col gap-2">
-                <div className="bg-surface overflow-hidden">
-                  <AppImage
-                    src="/images/editorial/provenance-raw-silk-macro.webp"
-                    alt={
-                      locale === 'en'
-                        ? 'Unbleached Garut raw silk texture'
-                        : 'Tekstur sutra alam Garut tanpa pemutih'
-                    }
-                    width={1440}
-                    height={1080}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                <figcaption className="text-xs text-ink-muted">
-                  {locale === 'en' ? 'Garut Wild Raw Silk' : 'Sutra Alam Garut'}
-                </figcaption>
-              </figure>
-
-              <figure className="flex flex-col gap-2">
-                <div className="bg-surface overflow-hidden">
-                  <AppImage
-                    src="/images/editorial/provenance-leather-macro.webp"
-                    alt={
-                      locale === 'en'
-                        ? 'Vegetable-tanned leather saddle stitch macro'
-                        : 'Makro jahitan tangan kulit samak nabati'
-                    }
-                    width={1440}
-                    height={1080}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-                <figcaption className="text-xs text-ink-muted">
-                  {locale === 'en' ? 'Vegetable-Tanned Calfskin' : 'Kulit Samak Nabati'}
-                </figcaption>
-              </figure>
-            </div>
           </div>
 
-          {/* Right Clip-Reveal Textile Plate */}
-          <figure className="lg:col-span-7 flex flex-col gap-3">
-            <div className="nm-provenance-reveal bg-surface overflow-hidden">
-              <AppImage
-                src={provenanceAct.imageSrc}
-                alt={pick(provenanceAct.materialCaption)}
-                width={1440}
-                height={1080}
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <figcaption className="t-meta text-ink-muted">
-              {pick(provenanceAct.materialCaption)}
-            </figcaption>
-          </figure>
+          {/* Right Documentary Textile Chronicle (3 Extended Material Stages) */}
+          <div className="lg:col-span-7 flex flex-col gap-16 sm:gap-20">
+            {PROVENANCE_STAGES.map((stage, idx) => {
+              const imageSrc = idx === 0 ? provenanceAct.imageSrc : stage.imageSrc;
+              const caption = idx === 0 ? pick(provenanceAct.materialCaption) : pick(stage.spec);
+
+              return (
+                <article
+                  key={stage.roman}
+                  id={`hulu-${stage.roman.toLowerCase()}`}
+                  className={clsx(
+                    'nm-provenance-stage scroll-mt-28 flex flex-col gap-5',
+                    idx > 0 && 'pt-10 border-t border-line'
+                  )}
+                >
+                  <figure className="flex flex-col gap-3">
+                    <div className="nm-provenance-reveal bg-surface overflow-hidden">
+                      <AppImage
+                        src={imageSrc}
+                        alt={pick(stage.imageAlt)}
+                        width={1440}
+                        height={1080}
+                        className="nm-provenance-img w-full h-auto object-cover"
+                      />
+                    </div>
+                    <figcaption className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+                      <span className="t-eyebrow text-accent">{pick(stage.code)}</span>
+                      <span className="t-meta">{caption}</span>
+                    </figcaption>
+                  </figure>
+
+                  <div className="flex flex-col gap-2.5 max-w-2xl">
+                    <h3 className="t-title text-ink">
+                      <span className="t-index text-accent mr-2.5">{stage.roman}.</span>
+                      {pick(stage.title)}
+                    </h3>
+                    <p className="t-body text-ink-muted">{pick(stage.body)}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

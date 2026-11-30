@@ -16,9 +16,9 @@ export function Act5AtelierClose() {
       className="relative bg-surface text-ink"
     >
       <div className="nm-loom-seam-h h-px w-full bg-border-subtle origin-left" aria-hidden="true" />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14 py-16 sm:py-20 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 bg-canvas overflow-hidden">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14 py-16 sm:py-24 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="nm-act5-plate lg:col-span-7 bg-canvas overflow-hidden border border-line">
             <AppImage
               src={atelierClose.imageSrc}
               alt={
@@ -32,21 +32,55 @@ export function Act5AtelierClose() {
             />
           </div>
 
-          <div className="lg:col-span-5 flex flex-col items-start gap-5">
+          <div className="nm-act5-copy lg:col-span-5 flex flex-col items-start gap-5">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 shrink-0 border border-line bg-canvas overflow-hidden">
+                <AppImage
+                  src="/images/brand/brand-emblem.webp"
+                  alt=""
+                  width={1024}
+                  height={1024}
+                  priority="low-hidden"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <p className="t-eyebrow text-accent">
+                {locale === 'en' ? 'CHAPTER V · REPAIR & CARE' : 'BAB V · PERAWATAN & ARSIP'}
+              </p>
+            </div>
+
             <h2 id="act5-heading" className="t-display text-ink">
               {pick(atelierClose.title)}
             </h2>
             <p className="t-body text-ink-muted">{pick(atelierClose.body)}</p>
+
+            <dl className="w-full grid grid-cols-2 gap-4 border-y border-line py-4 text-xs">
+              <div>
+                <dt className="t-eyebrow text-ink-muted">
+                  {locale === 'en' ? 'Jakarta Atelier' : 'Atelier Jakarta'}
+                </dt>
+                <dd className="text-ink mt-1 font-medium">Kemang Selatan · 10:00-18:00</dd>
+              </div>
+              <div>
+                <dt className="t-eyebrow text-ink-muted">
+                  {locale === 'en' ? 'Garment Service' : 'Layanan Jahitan'}
+                </dt>
+                <dd className="text-ink mt-1 font-medium">
+                  {locale === 'en' ? 'Horn button & hem care' : 'Penggantian kancing & kelim'}
+                </dd>
+              </div>
+            </dl>
+
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <AppLink
                 href={atelierClose.ctaHref}
-                className="inline-flex items-center justify-center min-h-11 px-7 py-3.5 bg-ink text-canvas border border-ink hover:bg-accent hover:border-accent hover:text-accent-ink rounded-[2px] text-sm font-medium tracking-[0.02em] transition-colors duration-150"
+                className="inline-flex items-center justify-center min-h-11 px-7 py-3.5 bg-ink text-canvas border border-ink hover:bg-accent hover:border-accent hover:text-accent-ink rounded-[2px] text-sm font-medium tracking-[0.02em] transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.985]"
               >
                 {pick(atelierClose.ctaLabel)}
               </AppLink>
               <AppLink
                 href="/atelier"
-                className="inline-flex items-center min-h-11 border-b border-accent text-sm font-medium text-ink hover:text-accent"
+                className="inline-flex items-center min-h-11 border-b border-accent text-sm font-medium text-ink hover:text-accent transition-colors"
               >
                 {t('ctaProvenance')}
               </AppLink>

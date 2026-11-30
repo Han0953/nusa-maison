@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { useAppRouter, useAppSearchParams } from '@/components/adapters/navigation';
 import { Button } from '@/components/ui/Button';
+import { CustomSelect } from '@/components/ui/CustomSelect';
 import { EmptyState, ErrorBanner, PriceTag } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
 import { SegmentedControl } from '@/components/ui/InteractiveControls';
@@ -243,7 +244,7 @@ export function AdminProductsView() {
           }}
         />
       ) : (
-        <div className="border border-line bg-elevated overflow-x-auto">
+        <div className="border border-line bg-elevated overflow-x-auto nm-scroll">
           <table className="w-full text-left text-xs">
             <thead className="bg-surface text-ink-muted border-b border-line">
               <tr>
@@ -282,18 +283,20 @@ export function AdminProductsView() {
                     </td>
                     <td className="px-4 py-3 tabular-nums">{totalStock}</td>
                     <td className="px-4 py-3">
-                      <select
-                        aria-label={`Status ${pick(product.name)}`}
+                      <CustomSelect
+                        size="sm"
+                        ariaLabel={`Status ${pick(product.name)}`}
                         value={product.status}
-                        onChange={(e) =>
-                          setProductStatusAction(product.id, e.target.value as Product['status'])
+                        onChange={(val) =>
+                          setProductStatusAction(product.id, val as Product['status'])
                         }
-                        className="min-h-9 px-2 bg-canvas border border-control rounded-[2px] text-xs"
-                      >
-                        <option value="published">{locale === 'en' ? 'Published' : 'Terbit'}</option>
-                        <option value="draft">{locale === 'en' ? 'Draft' : 'Draf'}</option>
-                        <option value="archived">{locale === 'en' ? 'Archived' : 'Arsip'}</option>
-                      </select>
+                        options={[
+                          { value: 'published', label: locale === 'en' ? 'Published' : 'Terbit' },
+                          { value: 'draft', label: locale === 'en' ? 'Draft' : 'Draf' },
+                          { value: 'archived', label: locale === 'en' ? 'Archived' : 'Arsip' },
+                        ]}
+                        className="min-w-[122px]"
+                      />
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="inline-flex items-center gap-1">

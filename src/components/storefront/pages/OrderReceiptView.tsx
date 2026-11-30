@@ -1,6 +1,7 @@
 'use client';
 
 import { Printer } from '@phosphor-icons/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useMemo } from 'react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
@@ -8,12 +9,14 @@ import { Button } from '@/components/ui/Button';
 import { BrandWordmark } from '@/components/ui/BrandMark';
 import { EmptyState, OrderStatusBadge } from '@/components/ui/Feedback';
 import { formatMoney } from '@/lib/currency';
+import { pageEnterVariants } from '@/lib/motion';
 import { useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
 
 export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
   const { locale, pick, t } = usePreferences();
   const { state, hydrated } = useDemoStore();
+  const reducedMotion = Boolean(useReducedMotion());
 
   const order = useMemo(
     () => state.orders.find((o) => o.orderNumber === orderNumber),
@@ -53,7 +56,12 @@ export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
 
   return (
     <div className="mx-auto max-w-[860px] px-4 sm:px-6 py-12 lg:py-16">
-      <article className="border border-line bg-elevated p-6 sm:p-10 flex flex-col gap-8">
+      <motion.article
+        variants={pageEnterVariants(reducedMotion)}
+        initial="initial"
+        animate="animate"
+        className="border border-line bg-elevated p-6 sm:p-10 flex flex-col gap-8"
+      >
         <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
           <div className="flex flex-col gap-2">
             <BrandWordmark />
@@ -176,7 +184,7 @@ export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
             </AppLink>
           )}
         </footer>
-      </article>
+      </motion.article>
     </div>
   );
 }

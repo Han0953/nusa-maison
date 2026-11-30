@@ -90,6 +90,10 @@ export function SlideDrawer({
       aria-labelledby={titleId}
       className="atelier-dialog"
       onPointerDown={(e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-nm-select-portal]')) {
+          pressedOutsideRef.current = false;
+          return;
+        }
         const panel = panelRef.current;
         if (!panel) return;
         pressedOutsideRef.current = isOutsideRect(
@@ -99,6 +103,10 @@ export function SlideDrawer({
         );
       }}
       onPointerUp={(e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-nm-select-portal]')) {
+          pressedOutsideRef.current = false;
+          return;
+        }
         const panel = panelRef.current;
         if (!panel) return;
         if (
@@ -148,7 +156,7 @@ export function SlideDrawer({
                 </IconButton>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-5 py-5">{children}</div>
+              <div className="flex-1 overflow-y-auto nm-scroll nm-scroll-shadow px-5 py-5">{children}</div>
 
               {footer && (
                 <div className="px-5 py-4 border-t border-line bg-elevated shrink-0">
@@ -218,6 +226,10 @@ export function ModalDialog({
       aria-labelledby={titleId}
       className="atelier-dialog"
       onPointerDown={(e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-nm-select-portal]')) {
+          pressedOutsideRef.current = false;
+          return;
+        }
         const panel = panelRef.current;
         if (!panel) return;
         pressedOutsideRef.current = isOutsideRect(
@@ -227,6 +239,10 @@ export function ModalDialog({
         );
       }}
       onPointerUp={(e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-nm-select-portal]')) {
+          pressedOutsideRef.current = false;
+          return;
+        }
         const panel = panelRef.current;
         if (!panel) return;
         if (
@@ -272,7 +288,7 @@ export function ModalDialog({
                   <X size={20} weight="light" aria-hidden="true" />
                 </IconButton>
               </div>
-              <div className="overflow-y-auto p-5 sm:p-6">{children}</div>
+              <div className="overflow-y-auto nm-scroll nm-scroll-shadow p-5 sm:p-6">{children}</div>
             </motion.div>
           </div>
         )}

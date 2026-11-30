@@ -21,18 +21,21 @@
     linear-gradient(90deg, rgba(14, 13, 12, 0.9) 0%, rgba(14, 13, 12, 0.78) 38%, rgba(14, 13, 12, 0) 66%)
   );
   --hero-scrim-mobile: light-dark(
-    linear-gradient(180deg, rgba(246, 244, 239, 0) 36%, rgba(246, 244, 239, 0.92) 60%, rgba(246, 244, 239, 0.98) 100%),
-    linear-gradient(180deg, rgba(14, 13, 12, 0) 36%, rgba(14, 13, 12, 0.92) 60%, rgba(14, 13, 12, 0.98) 100%)
+    linear-gradient(180deg, rgba(246, 244, 239, 0) 32%, rgba(246, 244, 239, 0.94) 55%, rgba(246, 244, 239, 0.99) 100%),
+    linear-gradient(180deg, rgba(14, 13, 12, 0) 32%, rgba(14, 13, 12, 0.94) 55%, rgba(14, 13, 12, 0.99) 100%)
   );
   --shadow-float: 0 16px 40px -12px rgba(22, 21, 19, 0.16);
+  --scrollbar-thumb: light-dark(#6E685F, #8A8379);
+  --scrollbar-thumb-hover: var(--accent);
+  --scrollbar-track: var(--bg-surface);
 
   --ease-out-editorial: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-atelier: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --text-hero: clamp(2.35rem, 5.5vw, 5rem);
-  --text-display: clamp(1.75rem, 3.6vw, 3.25rem);
-  --text-title: clamp(1.25rem, 2vw, 1.75rem);
+  --text-hero: clamp(2.5rem, 5.8vw, 5.35rem);
+  --text-display: clamp(1.85rem, 3.8vw, 3.45rem);
+  --text-title: clamp(1.25rem, 2.05vw, 1.8rem);
   --text-body: clamp(0.95rem, 1.05vw, 1.05rem);
   --text-price: 0.9375rem;
   --text-meta: 0.75rem;
@@ -61,6 +64,8 @@
     --accent-ink: #FDFCFA;
     --status-error: #A62626;
     --status-success: #245C3E;
+    --scrollbar-thumb: #6E685F;
+    --scrollbar-track: #ECE9E1;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -76,6 +81,8 @@
       --accent-ink: #0E0D0C;
       --status-error: #F07575;
       --status-success: #6DC493;
+      --scrollbar-thumb: #8A8379;
+      --scrollbar-track: #181614;
     }
   }
 
@@ -91,6 +98,8 @@
     --accent-ink: #0E0D0C;
     --status-error: #F07575;
     --status-success: #6DC493;
+    --scrollbar-thumb: #8A8379;
+    --scrollbar-track: #181614;
   }
 }
 
@@ -117,6 +126,8 @@
     color: var(--ink-primary);
     font-family: var(--font-sans);
     scroll-padding-top: 5.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -172,29 +183,77 @@
   font-family: var(--font-serif);
   font-size: var(--text-hero);
   line-height: 1.02;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.022em;
   font-weight: 400;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 .t-display {
   font-family: var(--font-serif);
   font-size: var(--text-display);
   line-height: 1.08;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.018em;
   font-weight: 400;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 .t-title {
   font-family: var(--font-serif);
   font-size: var(--text-title);
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   font-weight: 500;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.t-editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  font-optical-sizing: auto;
+}
+
+.t-eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.t-lead {
+  font-size: clamp(1.025rem, 1.25vw, 1.1875rem);
+  line-height: 1.68;
+  max-width: 60ch;
+}
+
+.t-index {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+}
+
+@media (min-width: 640px) {
+  .t-dropcap::first-letter {
+    font-family: var(--font-serif);
+    float: left;
+    font-size: 3.35rem;
+    line-height: 0.84;
+    padding-right: 0.55rem;
+    padding-top: 0.18rem;
+    color: var(--accent);
+    font-weight: 400;
+  }
 }
 
 .t-body {
   font-size: var(--text-body);
-  line-height: 1.65;
+  line-height: 1.7;
   max-width: 62ch;
 }
 
@@ -251,12 +310,134 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  padding-bottom: 0.75rem;
   touch-action: manipulation;
 }
 
-.carousel-snap-track::-webkit-scrollbar {
+.nm-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb: light-dark(#000000, #ffffff);
+    --scrollbar-track: light-dark(#ffffff, #000000);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  html,
+  .nm-scroll,
+  .carousel-snap-track {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar,
+  .nm-scroll::-webkit-scrollbar,
+  .carousel-snap-track::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html::-webkit-scrollbar-track,
+  .nm-scroll::-webkit-scrollbar-track,
+  .carousel-snap-track::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb,
+  .nm-scroll::-webkit-scrollbar-thumb,
+  .carousel-snap-track::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 2px solid var(--scrollbar-track);
+    border-radius: 2px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover,
+  .nm-scroll::-webkit-scrollbar-thumb:hover,
+  .carousel-snap-track::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* Scrollability Affordance Shadows for vertical scrollers inside drawers/modals */
+.nm-scroll-shadow {
+  container-type: scroll-state;
+}
+
+.nm-scroll-shadow::before,
+.nm-scroll-shadow::after {
+  content: "";
+  display: block;
+  position: sticky;
+  height: 0.75rem;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out-editorial);
+}
+
+.nm-scroll-shadow::before {
+  top: 0;
+  margin-bottom: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 0, rgba(14, 13, 12, 0.14), transparent);
+}
+
+.nm-scroll-shadow::after {
+  bottom: 0;
+  margin-top: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgba(14, 13, 12, 0.14), transparent);
+}
+
+@container scroll-state(scrollable: top) {
+  .nm-scroll-shadow::before {
+    opacity: 1;
+  }
+}
+
+@container scroll-state(scrollable: bottom) {
+  .nm-scroll-shadow::after {
+    opacity: 1;
+  }
+}
+
+@supports not (container-type: scroll-state) {
+  .nm-scroll-shadow::before,
+  .nm-scroll-shadow::after {
+    animation: nm-show-scroll-shadow linear both;
+    animation-timeline: scroll();
+  }
+
+  .nm-scroll-shadow::before {
+    animation-range: 0 2rem;
+  }
+
+  .nm-scroll-shadow::after {
+    animation-direction: reverse;
+    animation-range: calc(100% - 2rem) 100%;
+  }
+}
+
+@keyframes nm-show-scroll-shadow {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Centered Brand Intro Curtain Pre-Paint Guards */
+html:not([data-intro="active"]) .nm-intro-curtain {
   display: none;
+}
+
+html[data-intro="active"] .nm-intro-curtain {
+  display: flex;
+}
+
+html[data-intro="active"] body {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: no-preference) {

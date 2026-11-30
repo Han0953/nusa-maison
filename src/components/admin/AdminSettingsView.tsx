@@ -1,12 +1,14 @@
 'use client';
 
 import { ArrowCounterClockwise } from '@phosphor-icons/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { ErrorBanner, StatusBadge } from '@/components/ui/Feedback';
 import { SelectField, TextField } from '@/components/ui/FormFields';
 import { SegmentedControl } from '@/components/ui/InteractiveControls';
 import { ModalDialog } from '@/components/ui/Overlays';
+import { DURATIONS, EASE_OUT_EDITORIAL } from '@/lib/motion';
 import {
   resetDemoDataAction,
   togglePromoActiveAction,
@@ -29,6 +31,7 @@ export function AdminSettingsView() {
   const [error, setError] = useState<string | null>(null);
   const [savedFlag, setSavedFlag] = useState(false);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+  const reducedMotion = Boolean(useReducedMotion());
 
   if (!hydrated) {
     return <div className="h-64 bg-surface animate-pulse" />;
@@ -93,12 +96,21 @@ export function AdminSettingsView() {
       </div>
 
       {error && <ErrorBanner message={error} />}
-      {savedFlag && (
-        <StatusBadge
-          tone="success"
-          label={locale === 'en' ? 'Settings updated.' : 'Pengaturan berhasil diperbarui.'}
-        />
-      )}
+      <AnimatePresence>
+        {savedFlag && (
+          <motion.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, transform: 'translateY(-4px)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px)' }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DURATIONS.hover, ease: EASE_OUT_EDITORIAL }}
+          >
+            <StatusBadge
+              tone="success"
+              label={locale === 'en' ? 'Settings updated.' : 'Pengaturan berhasil diperbarui.'}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Theme 3-State Selector */}
       <section className="border border-line bg-elevated p-5 flex flex-col gap-4">

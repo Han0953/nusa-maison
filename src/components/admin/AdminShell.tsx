@@ -12,6 +12,7 @@ import {
   SquaresFour,
 } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
+import { motion, useReducedMotion } from 'motion/react';
 import { useState, type ReactNode } from 'react';
 import { AppLink } from '@/components/adapters/AppLink';
 import { useAppPathname, useAppRouter } from '@/components/adapters/navigation';
@@ -20,6 +21,7 @@ import { BrandWordmark } from '@/components/ui/BrandMark';
 import { IconButton } from '@/components/ui/Button';
 import { ErrorBanner } from '@/components/ui/Feedback';
 import { SlideDrawer } from '@/components/ui/Overlays';
+import { pageEnterVariants, SPRING_PILL } from '@/lib/motion';
 import { clearStorageErrorAction, useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
 
@@ -31,6 +33,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const reducedMotion = Boolean(useReducedMotion());
 
   if (pathname === '/admin/login') {
     return <>{children}</>;
@@ -54,7 +57,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     }
   };
 
-  const navList = (onNavigate?: () => void) => (
+  const navList = (isDrawer: boolean, onNavigate?: () => void) => (
     <nav aria-label="Navigasi CMS" className="flex flex-col gap-1">
       {navItems.map((item) => {
         const active = pathname === item.href;
@@ -64,14 +67,24 @@ export function AdminShell({ children }: { children: ReactNode }) {
             href={item.href}
             onClick={onNavigate}
             className={clsx(
-              'flex items-center gap-3 min-h-11 px-3 py-2 rounded-[2px] text-sm transition-colors',
+              'relative flex items-center gap-3 min-h-11 px-3 py-2 rounded-[2px] text-sm transition-colors duration-150',
               active
-                ? 'bg-ink text-canvas font-medium'
+                ? 'text-canvas font-medium'
                 : 'text-ink-muted hover:text-ink hover:bg-surface'
             )}
           >
-            {item.icon}
-            {sidebarOpen && <span className="truncate">{item.label}</span>}
+            {active && (
+              <motion.span
+                layoutId={isDrawer ? 'admin-mobile-nav-active' : 'admin-sidebar-active'}
+                transition={reducedMotion ? { duration: 0 } : SPRING_PILL}
+                aria-hidden="true"
+                className="absolute inset-0 bg-ink rounded-[2px]"
+              />
+            )}
+            <span className="relative z-10 shrink-0">{item.icon}</span>
+            {(isDrawer || sidebarOpen) && (
+              <span className="relative z-10 truncate">{item.label}</span>
+            )}
           </AppLink>
         );
       })}
@@ -102,7 +115,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </IconButton>
         </div>
 
-        <div className="flex-1 p-3">{navList()}</div>
+        <div className="flex-1 p-3">{navList(false)}</div>
 
         <div className="p-3 border-t border-line flex flex-col gap-2">
           <AppLink
@@ -176,7 +189,14 @@ export function AdminShell({ children }: { children: ReactNode }) {
               />
             </div>
           )}
-          {children}
+          <motion.div
+            key={pathname}
+            variants={pageEnterVariants(reducedMotion)}
+            initial="initial"
+            animate="animate"
+          >
+            {children}
+          </motion.div>
         </main>
       </div>
 
@@ -188,7 +208,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         closeLabel={t('navCloseMenu')}
       >
         <div className="flex flex-col gap-6">
-          {navList(() => setMobileNavOpen(false))}
+          {navList(true, () => setMobileNavOpen(false))}
           <div className="border-t border-line pt-4 flex flex-col gap-2">
             <AppLink
               href="/"

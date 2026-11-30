@@ -1,9 +1,12 @@
 'use client';
 
+import { motion, useReducedMotion } from 'motion/react';
+import { EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { usePreferences } from '@/providers/AppProviders';
 
 export function PoliciesView() {
   const { locale, t } = usePreferences();
+  const reducedMotion = Boolean(useReducedMotion());
 
   const sections = [
     {
@@ -60,11 +63,20 @@ export function PoliciesView() {
       </nav>
 
       <div className="flex flex-col gap-12">
-        {sections.map((sec) => (
-          <section key={sec.id} id={sec.id} className="scroll-mt-24 flex flex-col gap-3 border-b border-line pb-10">
+        {sections.map((sec, idx) => (
+          <motion.section
+            key={sec.id}
+            id={sec.id}
+            initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+            whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: reducedMotion ? 0 : idx * 0.04, ease: EASE_OUT_EDITORIAL }}
+            className="scroll-mt-24 flex flex-col gap-3 border-b border-line pb-10"
+          >
+            <span className="t-index text-base text-accent">0{idx + 1}</span>
             <h2 className="t-title text-ink">{sec.title}</h2>
             <p className="t-body text-ink-muted">{sec.body}</p>
-          </section>
+          </motion.section>
         ))}
       </div>
     </div>

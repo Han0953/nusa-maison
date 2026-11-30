@@ -11,6 +11,8 @@ import { getProductPrimaryMedia } from '@/lib/repository';
 import { useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
 
+const ROMAN_INDICES = ['I', 'II', 'III', 'IV', 'V'];
+
 export function Act3CollectionPeak() {
   const { state } = useDemoStore();
   const { locale, pick } = usePreferences();
@@ -121,15 +123,23 @@ export function Act3CollectionPeak() {
 
       {/* Desktop Pinned Horizontal Showcase (>= 1024px) */}
       <div className="hidden lg:flex lg:min-h-[92svh] lg:flex-col lg:justify-center py-12">
-        <div className="mx-auto w-full max-w-[1440px] px-14 mb-8 flex items-end justify-between gap-8">
+        <div className="mx-auto w-full max-w-[1440px] px-14 mb-6 flex items-end justify-between gap-8">
           <div className="max-w-lg flex flex-col gap-3">
+            <p className="t-eyebrow text-accent">
+              {locale === 'en' ? 'CHAPTER III · SILHOUETTE STUDY' : 'BAB III · KURASI SILUET'}
+            </p>
             <h2 id="act3-heading" className="t-display text-ink">
               {pick(state.cms.collectionAct.title)}
             </h2>
             <p className="t-body text-sm text-ink-muted">{pick(state.cms.collectionAct.body)}</p>
           </div>
-          <div className="nm-act3-counter t-meta uppercase text-ink-muted tabular-nums">
-            {featuredProducts.length} {locale === 'en' ? 'Featured Pieces' : 'Siluet Unggulan'}
+          <div className="flex flex-col items-end gap-2 shrink-0">
+            <div className="nm-act3-counter t-eyebrow text-ink-muted tabular-nums">
+              {featuredProducts.length} {locale === 'en' ? 'Featured Pieces' : 'Siluet Unggulan'}
+            </div>
+            <div className="w-40 h-px bg-line overflow-hidden" aria-hidden="true">
+              <div className="nm-act3-progress w-full h-full bg-accent origin-left scale-x-0" />
+            </div>
           </div>
         </div>
 
@@ -138,13 +148,17 @@ export function Act3CollectionPeak() {
             className="nm-act3-track flex items-stretch gap-8 pl-14 pr-20"
             style={{ willChange: 'transform' }}
           >
-            {featuredProducts.map((product) => {
+            {featuredProducts.map((product, idx) => {
               const media = getProductPrimaryMedia(product);
               return (
                 <article
                   key={product.id}
                   className="nm-act3-card shrink-0 w-[34vw] xl:w-[30vw] max-w-[440px] flex flex-col gap-3.5"
                 >
+                  <div className="flex items-center justify-between text-xs text-ink-muted">
+                    <span className="t-index text-base text-accent">{ROMAN_INDICES[idx] ?? idx + 1}</span>
+                    <span className="t-eyebrow">{product.collectionTag}</span>
+                  </div>
                   <AppLink
                     href={`/products/${product.slug}`}
                     className="group block bg-surface overflow-hidden"
@@ -161,7 +175,7 @@ export function Act3CollectionPeak() {
                     <div className="min-w-0">
                       <AppLink
                         href={`/products/${product.slug}`}
-                        className="font-serif text-xl text-ink hover:text-accent block truncate"
+                        className="font-serif text-xl text-ink hover:text-accent block truncate transition-colors"
                       >
                         {pick(product.name)}
                       </AppLink>
@@ -185,6 +199,9 @@ export function Act3CollectionPeak() {
       >
         <div className="flex items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
+            <p className="t-eyebrow text-accent">
+              {locale === 'en' ? 'CHAPTER III · SILHOUETTES' : 'BAB III · SILUET INTI'}
+            </p>
             <h2 className="t-display text-ink">{pick(state.cms.collectionAct.title)}</h2>
             <p className="text-sm text-ink-muted max-w-md">{pick(state.cms.collectionAct.body)}</p>
           </div>
@@ -233,12 +250,15 @@ export function Act3CollectionPeak() {
                   />
                 </AppLink>
                 <div className="flex items-baseline justify-between gap-3">
-                  <AppLink
-                    href={`/products/${product.slug}`}
-                    className="font-serif text-lg text-ink hover:text-accent truncate"
-                  >
-                    {pick(product.name)}
-                  </AppLink>
+                  <div className="min-w-0">
+                    <AppLink
+                      href={`/products/${product.slug}`}
+                      className="font-serif text-lg text-ink hover:text-accent truncate block"
+                    >
+                      {pick(product.name)}
+                    </AppLink>
+                    <p className="text-xs text-ink-muted truncate">{pick(product.subtitle)}</p>
+                  </div>
                   <PriceTag amount={product.price} className="text-sm text-ink shrink-0" />
                 </div>
               </article>

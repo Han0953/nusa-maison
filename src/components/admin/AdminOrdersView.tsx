@@ -1,11 +1,14 @@
 'use client';
 
+import { clsx } from 'clsx';
+import { motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { EmptyState, OrderStatusBadge } from '@/components/ui/Feedback';
 import { SelectField } from '@/components/ui/FormFields';
 import { SlideDrawer } from '@/components/ui/Overlays';
 import { formatMoney } from '@/lib/currency';
+import { SPRING_PILL } from '@/lib/motion';
 import { setOrderStatusAction, useDemoStore } from '@/lib/store';
 import type { Order, OrderStatus } from '@/lib/types';
 import { usePreferences } from '@/providers/AppProviders';
@@ -24,6 +27,7 @@ export function AdminOrdersView() {
   const { state, hydrated } = useDemoStore();
   const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all');
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+  const reducedMotion = Boolean(useReducedMotion());
 
   const filteredOrders = useMemo(
     () =>
@@ -64,13 +68,22 @@ export function AdminOrdersView() {
               role="tab"
               aria-selected={active}
               onClick={() => setStatusFilter(tab.value)}
-              className={
+              className={clsx(
+                'relative min-h-10 px-3.5 border rounded-[2px] text-xs transition-colors duration-150',
                 active
-                  ? 'min-h-10 px-3.5 bg-ink text-canvas border border-ink rounded-[2px] text-xs font-medium'
-                  : 'min-h-10 px-3.5 border border-control text-ink hover:bg-surface rounded-[2px] text-xs'
-              }
+                  ? 'border-ink text-canvas font-medium'
+                  : 'border-control text-ink hover:bg-surface'
+              )}
             >
-              {locale === 'en' ? tab.en : tab.id}
+              {active && (
+                <motion.span
+                  layoutId="admin-orders-tab"
+                  transition={reducedMotion ? { duration: 0 } : SPRING_PILL}
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-ink"
+                />
+              )}
+              <span className="relative z-10">{locale === 'en' ? tab.en : tab.id}</span>
             </button>
           );
         })}
@@ -87,7 +100,7 @@ export function AdminOrdersView() {
           onAction={() => setStatusFilter('all')}
         />
       ) : (
-        <div className="border border-line bg-elevated overflow-x-auto">
+        <div className="border border-line bg-elevated overflow-x-auto nm-scroll">
           <table className="w-full text-left text-xs">
             <thead className="bg-surface text-ink-muted border-b border-line">
               <tr>

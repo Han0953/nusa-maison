@@ -13,7 +13,7 @@ import './globals.css';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['300', '400', '500', '600'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
 };
 
-const ANTI_FOUC_SCRIPT = `(function(){try{var t=localStorage.getItem('nusa-color-scheme');if(t==='light'||t==='dark'){var m=document.querySelector('meta[name="color-scheme"]');if(m){m.setAttribute('content',t);}document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
+const ANTI_FOUC_SCRIPT = `(function(){try{var t=localStorage.getItem('nusa-color-scheme');if(t==='light'||t==='dark'){var m=document.querySelector('meta[name="color-scheme"]');if(m){m.setAttribute('content',t);}document.documentElement.setAttribute('data-theme',t);}var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var navType=nav?nav.type:'navigate';var path=location.pathname||'/';var isAdmin=path.indexOf('/admin')===0;var seen=sessionStorage.getItem('nusa_intro_seen')==='1';var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!isAdmin&&navType!=='reload'&&!reduced&&(path==='/'||!seen)){document.documentElement.setAttribute('data-intro','active');sessionStorage.setItem('nusa_intro_seen','1');}else if(!isAdmin&&!seen){sessionStorage.setItem('nusa_intro_seen','1');}}catch(e){}})();`;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const cookieStore = await cookies();
