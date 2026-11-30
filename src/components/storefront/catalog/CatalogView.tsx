@@ -252,13 +252,18 @@ export function CatalogView({
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-10 lg:py-16 flex flex-col gap-10">
       {/* Editorial Header */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-line pb-8">
+      <motion.div
+        initial={reducedMotion ? undefined : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.reveal, ease: EASE_OUT_EDITORIAL }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-line pb-8"
+      >
         <div className="lg:col-span-8 flex flex-col gap-3">
-          <p className="t-meta uppercase text-accent">ARSIP AW26</p>
-          <h1 className="t-display text-ink">
+          <p className="t-eyebrow text-accent">ARSIP AW26 · JAKARTA</p>
+          <h1 className="t-hero text-ink">
             {activeCategoryMeta ? pick(activeCategoryMeta.name) : t('navCollections')}
           </h1>
-          <p className="t-body text-ink-muted">
+          <p className="t-lead text-ink-muted">
             {activeCategoryMeta
               ? pick(activeCategoryMeta.description)
               : locale === 'en'
@@ -269,7 +274,7 @@ export function CatalogView({
 
         {activeCategoryMeta && (
           <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="w-36 bg-surface overflow-hidden">
+            <div className="w-36 bg-surface overflow-hidden border border-line">
               <AppImage
                 src={activeCategoryMeta.imageSrc}
                 alt={pick(activeCategoryMeta.name)}
@@ -281,7 +286,7 @@ export function CatalogView({
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
 
       {storageError && (
         <ErrorBanner
@@ -302,7 +307,7 @@ export function CatalogView({
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden inline-flex items-center gap-2 min-h-11 px-4 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface"
+              className="nm-interactive-chip lg:hidden inline-flex items-center gap-2 min-h-11 px-4 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface"
             >
               <FadersHorizontal size={16} weight="light" aria-hidden="true" />
               <span>
@@ -315,7 +320,7 @@ export function CatalogView({
               <AppLink
                 href="/collections"
                 className={clsx(
-                  'min-h-10 px-3.5 py-2 border rounded-[2px] text-xs font-medium inline-flex items-center',
+                  'nm-interactive-chip min-h-10 px-3.5 py-2 border rounded-[2px] text-xs font-medium inline-flex items-center',
                   !fixedCategory
                     ? 'bg-ink text-canvas border-ink'
                     : 'border-line text-ink-muted hover:text-ink hover:border-control'
@@ -328,7 +333,7 @@ export function CatalogView({
                   key={cat.slug}
                   href={`/collections/${cat.slug}`}
                   className={clsx(
-                    'min-h-10 px-3.5 py-2 border rounded-[2px] text-xs font-medium inline-flex items-center',
+                    'nm-interactive-chip min-h-10 px-3.5 py-2 border rounded-[2px] text-xs font-medium inline-flex items-center',
                     fixedCategory === cat.slug
                       ? 'bg-ink text-canvas border-ink'
                       : 'border-line text-ink-muted hover:text-ink hover:border-control'
@@ -342,14 +347,14 @@ export function CatalogView({
 
           {/* Right: Desktop quick filters trigger + Sort + Count */}
           <div className="flex items-center gap-3 ml-auto">
-            <span className="text-xs text-ink-muted tabular-nums">
+            <span className="t-eyebrow text-ink-muted tabular-nums">
               {products.length} {t('garmentCountSuffix')}
             </span>
 
             <button
               type="button"
               onClick={() => setMobileFilterOpen(true)}
-              className="hidden lg:inline-flex items-center gap-2 min-h-11 px-3.5 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface"
+              className="nm-interactive-chip hidden lg:inline-flex items-center gap-2 min-h-11 px-3.5 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface"
             >
               <FadersHorizontal size={16} weight="light" aria-hidden="true" />
               <span>
@@ -449,16 +454,17 @@ export function CatalogView({
           {products.map((product, index) => (
             <motion.div
               key={product.id}
-              initial={reducedMotion ? undefined : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={reducedMotion ? undefined : { opacity: 0, y: 20 }}
+              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{
-                duration: 0.36,
-                delay: reducedMotion ? 0 : Math.min(index, 7) * 0.04,
+                duration: 0.68,
+                delay: reducedMotion ? 0 : Math.min(index, 5) * 0.06,
                 ease: EASE_OUT_EDITORIAL,
               }}
               className={clsx('col-span-1', desktopGridSpan(index))}
             >
-              <ProductCard product={product} />
+              <ProductCard product={product} featuredLead={index % 6 === 0} />
             </motion.div>
           ))}
         </div>

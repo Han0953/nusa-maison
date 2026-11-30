@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
-import { EASE_OUT_EDITORIAL } from '@/lib/motion';
+import { DURATIONS, EASE_OUT_EDITORIAL, sectionRevealProps } from '@/lib/motion';
 import { usePreferences } from '@/providers/AppProviders';
 
 export function AtelierView() {
@@ -58,7 +58,12 @@ export function AtelierView() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 flex flex-col gap-20">
       {/* Header Split */}
-      <header className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-line pb-14">
+      <motion.header
+        initial={reducedMotion ? undefined : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.reveal, ease: EASE_OUT_EDITORIAL }}
+        className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-line pb-14"
+      >
         <div className="lg:col-span-6 flex flex-col gap-5">
           <p className="t-eyebrow text-accent">NUSA MAISON · JAKARTA</p>
           <h1 className="t-hero text-ink">
@@ -90,17 +95,17 @@ export function AtelierView() {
             className="w-full h-auto object-cover"
           />
         </div>
-      </header>
+      </motion.header>
 
       {/* Three Material Studies */}
       <section aria-label={locale === 'en' ? 'Material Studies' : 'Studi Material'} className="flex flex-col gap-16">
         {materialStudies.map((study, idx) => (
           <motion.article
             key={study.src}
-            initial={reducedMotion ? undefined : { opacity: 0, y: 20 }}
+            initial={reducedMotion ? undefined : { opacity: 0, y: 24 }}
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: EASE_OUT_EDITORIAL }}
+            transition={{ duration: DURATIONS.reveal, ease: EASE_OUT_EDITORIAL }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
           >
             <div className={idx % 2 === 0 ? 'lg:col-span-7 bg-surface overflow-hidden' : 'lg:col-span-7 lg:order-2 bg-surface overflow-hidden'}>
@@ -109,7 +114,7 @@ export function AtelierView() {
                 alt={study.alt}
                 width={study.w}
                 height={study.h}
-                className="w-full h-auto object-cover"
+                className="w-full h-auto object-cover transition-transform duration-700 ease-out hover:scale-[1.015]"
               />
             </div>
             <div className={idx % 2 === 0 ? 'lg:col-span-5 flex flex-col gap-3' : 'lg:col-span-5 lg:order-1 flex flex-col gap-3'}>
@@ -122,8 +127,11 @@ export function AtelierView() {
       </section>
 
       {/* Emblem & Care Philosophy */}
-      <section className="border-t border-line pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-4 bg-surface">
+      <motion.section
+        {...sectionRevealProps(reducedMotion)}
+        className="border-t border-line pt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+      >
+        <div className="lg:col-span-4 bg-surface overflow-hidden border border-line">
           <AppImage
             src="/images/brand/brand-emblem.webp"
             alt={
@@ -147,12 +155,12 @@ export function AtelierView() {
           </p>
           <AppLink
             href="/collections"
-            className="inline-flex items-center justify-center min-h-11 px-6 py-3 bg-ink text-canvas border border-ink hover:bg-accent hover:border-accent hover:text-accent-ink rounded-[2px] text-sm font-medium mt-2"
+            className="nm-btn-primary inline-flex items-center justify-center min-h-11 px-6 py-3 bg-ink text-canvas border border-ink rounded-[2px] text-sm font-medium mt-2 transition-[color,border-color,transform] duration-300 active:scale-[0.97]"
           >
-            {t('backToCollections')}
+            <span className="relative z-10">{t('backToCollections')}</span>
           </AppLink>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

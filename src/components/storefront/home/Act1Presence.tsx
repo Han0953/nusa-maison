@@ -3,6 +3,7 @@
 import { ArrowDown } from '@phosphor-icons/react';
 import { AppImage, AppPicture } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
+import { dispatchLenisScrollTo } from '@/components/ui/LenisProvider';
 import { useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
 
@@ -88,16 +89,20 @@ export function Act1Presence() {
             </h1>
           </div>
           <p className="nm-hero-sub t-lead text-ink-muted">{pick(hero.subheadline)}</p>
-          <div className="nm-hero-actions pt-2 flex flex-wrap items-center gap-4">
+          <div className="nm-hero-actions pt-2 flex flex-wrap items-center gap-5">
             <AppLink
               href={hero.ctaHref}
-              className="inline-flex items-center justify-center min-h-11 px-7 py-3.5 bg-ink text-canvas border border-ink hover:bg-accent hover:border-accent hover:text-accent-ink rounded-[2px] text-sm font-medium tracking-[0.02em] transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.985]"
+              className="nm-btn-primary inline-flex items-center justify-center min-h-11 px-7 py-3.5 bg-ink text-canvas border border-ink rounded-[2px] text-sm font-medium tracking-[0.025em] transition-[color,border-color,transform] duration-300 active:scale-[0.97]"
             >
-              {pick(hero.ctaLabel)}
+              <span className="relative z-10">{pick(hero.ctaLabel)}</span>
             </AppLink>
             <a
-              href="#bab-asal"
-              className="inline-flex items-center gap-2 min-h-11 px-1 text-sm font-medium text-ink border-b border-control hover:border-accent hover:text-accent transition-colors duration-150"
+              href="#asal-material"
+              onClick={(e) => {
+                e.preventDefault();
+                dispatchLenisScrollTo({ target: '#asal-material', offset: -64 });
+              }}
+              className="nm-link-sweep inline-flex items-center gap-2 min-h-11 px-1 text-sm font-medium text-ink hover:text-accent transition-colors duration-300"
             >
               <span>{locale === 'en' ? 'Read Cloth Chronicle' : 'Baca Catatan Kain'}</span>
               <ArrowDown size={14} weight="light" aria-hidden="true" />

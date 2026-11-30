@@ -156,7 +156,7 @@ export function SlideDrawer({
                 </IconButton>
               </div>
 
-              <div className="flex-1 overflow-y-auto nm-scroll nm-scroll-shadow px-5 py-5">{children}</div>
+              <div data-lenis-prevent className="flex-1 overflow-y-auto nm-scroll nm-scroll-shadow px-5 py-5">{children}</div>
 
               {footer && (
                 <div className="px-5 py-4 border-t border-line bg-elevated shrink-0">
@@ -288,7 +288,7 @@ export function ModalDialog({
                   <X size={20} weight="light" aria-hidden="true" />
                 </IconButton>
               </div>
-              <div className="overflow-y-auto nm-scroll nm-scroll-shadow p-5 sm:p-6">{children}</div>
+              <div data-lenis-prevent className="overflow-y-auto nm-scroll nm-scroll-shadow p-5 sm:p-6">{children}</div>
             </motion.div>
           </div>
         )}

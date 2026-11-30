@@ -10,7 +10,12 @@ import { useAppRouter } from '@/components/adapters/navigation';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, ErrorBanner, PriceTag } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
-import { DURATIONS, EASE_OUT_EDITORIAL, ERROR_SHAKE_KEYFRAMES } from '@/lib/motion';
+import {
+  DURATIONS,
+  EASE_OUT_EDITORIAL,
+  ERROR_SHAKE_KEYFRAMES,
+  pageEnterVariants,
+} from '@/lib/motion';
 import { computeOrderPricing, enrichCartLines } from '@/lib/repository';
 import { placeOrderAction, setGiftPackagingAction, useDemoStore } from '@/lib/store';
 import type { DeliveryTier, PaymentMethod } from '@/lib/types';
@@ -264,7 +269,14 @@ export function CheckoutView() {
         </div>
 
         {/* Left: Focused Checkout Form */}
-        <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 flex flex-col gap-10">
+        <motion.form
+          variants={pageEnterVariants(reducedMotion)}
+          initial="initial"
+          animate="animate"
+          onSubmit={handleSubmit}
+          noValidate
+          className="lg:col-span-7 flex flex-col gap-10"
+        >
           <div className="flex flex-col gap-3 border-b border-line pb-6">
             <h1 className="t-display text-ink">{t('checkoutTitle')}</h1>
             <p className="text-xs text-ink-muted bg-surface border border-line px-4 py-3 leading-relaxed">
@@ -553,15 +565,20 @@ export function CheckoutView() {
               </Button>
             </div>
           </section>
-        </form>
+        </motion.form>
 
         {/* Right: Desktop Sticky Summary */}
-        <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24 border border-line bg-surface/40 p-6">
+        <motion.aside
+          initial={reducedMotion ? undefined : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURATIONS.reveal, delay: reducedMotion ? 0 : 0.1, ease: EASE_OUT_EDITORIAL }}
+          className="hidden lg:block lg:col-span-5 lg:sticky lg:top-24 border border-line bg-surface/40 p-6"
+        >
           <h2 className="t-title text-ink mb-4 pb-3 border-b border-line">
             {locale === 'en' ? 'Order Summary' : 'Ringkasan Pesanan'}
           </h2>
           {orderSummaryBody}
-        </aside>
+        </motion.aside>
       </div>
     </div>
   );

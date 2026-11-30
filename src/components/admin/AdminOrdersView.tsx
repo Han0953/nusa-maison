@@ -136,9 +136,9 @@ export function AdminOrdersView() {
                     <button
                       type="button"
                       onClick={() => setSelectedOrderId(order.id)}
-                      className="min-h-9 px-3 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface"
+                      className="nm-btn-secondary min-h-9 px-3 border border-control rounded-[2px] text-xs font-medium text-ink transition-colors duration-200 active:scale-[0.97]"
                     >
-                      {locale === 'en' ? 'Inspect' : 'Kelola'}
+                      <span className="relative z-10">{locale === 'en' ? 'Inspect' : 'Kelola'}</span>
                     </button>
                   </td>
                 </tr>

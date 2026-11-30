@@ -57,8 +57,8 @@ export function AdminContentView() {
           <h1 className="t-display text-ink">{t('adminNavContent')}</h1>
           <p className="text-xs text-ink-muted mt-1">
             {locale === 'en'
-              ? 'Update homepage announcement bar, five-act editorial copy, and lookbook plates.'
-              : 'Ubah bar pengumuman, narasi editorial 5 bab beranda, serta pelat Lookbook secara langsung.'}
+              ? 'Update homepage announcement bar, editorial copy across home sections, and lookbook plates.'
+              : 'Ubah bar pengumuman, narasi editorial bagian beranda, serta pelat Lookbook secara langsung.'}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -106,7 +106,12 @@ export function AdminContentView() {
       </AnimatePresence>
 
       {/* Announcement Bar */}
-      <section className="border border-line bg-elevated p-5 flex flex-col gap-4">
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.05, ease: EASE_OUT_EDITORIAL }}
+        className="border border-line bg-elevated p-5 flex flex-col gap-4"
+      >
         <div className="flex items-center justify-between">
           <h2 className="t-title text-ink">
             {locale === 'en' ? 'Announcement Bar' : 'Bar Pengumuman'}
@@ -151,12 +156,17 @@ export function AdminContentView() {
             }
           />
         </div>
-      </section>
+      </motion.section>
 
-      {/* Act 1: Hero */}
-      <section className="border border-line bg-elevated p-5 flex flex-col gap-4">
+      {/* Hero Campaign */}
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.12, ease: EASE_OUT_EDITORIAL }}
+        className="border border-line bg-elevated p-5 flex flex-col gap-4"
+      >
         <h2 className="t-title text-ink">
-          {locale === 'en' ? 'Act 1: Hero Campaign' : 'Bab 1: Kampanye Hero'}
+          {locale === 'en' ? 'Hero Campaign' : 'Kampanye Hero Utama'}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <TextField
@@ -255,16 +265,21 @@ export function AdminContentView() {
             ))}
           </SelectField>
         </div>
-      </section>
+      </motion.section>
 
-      {/* Act 2 & Act 5 */}
-      <section className="border border-line bg-elevated p-5 flex flex-col gap-4">
+      {/* Provenance & Atelier Close */}
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.18, ease: EASE_OUT_EDITORIAL }}
+        className="border border-line bg-elevated p-5 flex flex-col gap-4"
+      >
         <h2 className="t-title text-ink">
-          {locale === 'en' ? 'Act 2 & Act 5 Editorial' : 'Bab 2 (Asal Material) & Bab 5 (Penutup)'}
+          {locale === 'en' ? 'Provenance & Atelier Close Editorial' : 'Asal Material & Penutup Atelier'}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <TextField
-            label={editLang === 'id' ? 'Judul Bab Asal Material (ID)' : 'Provenance Title (EN)'}
+            label={editLang === 'id' ? 'Judul Asal Material (ID)' : 'Provenance Title (EN)'}
             value={cmsDraft.provenanceAct.title[editLang]}
             onChange={(e) =>
               setCmsDraft({
@@ -277,7 +292,7 @@ export function AdminContentView() {
             }
           />
           <TextField
-            label={editLang === 'id' ? 'Judul Bab Penutup (ID)' : 'Atelier Close Title (EN)'}
+            label={editLang === 'id' ? 'Judul Penutup Atelier (ID)' : 'Atelier Close Title (EN)'}
             value={cmsDraft.atelierClose.title[editLang]}
             onChange={(e) =>
               setCmsDraft({
@@ -290,7 +305,7 @@ export function AdminContentView() {
             }
           />
           <TextAreaField
-            label={editLang === 'id' ? 'Narasi Bab Asal Material (ID)' : 'Provenance Body (EN)'}
+            label={editLang === 'id' ? 'Narasi Asal Material (ID)' : 'Provenance Body (EN)'}
             value={cmsDraft.provenanceAct.body[editLang]}
             onChange={(e) =>
               setCmsDraft({
@@ -303,7 +318,7 @@ export function AdminContentView() {
             }
           />
           <TextAreaField
-            label={editLang === 'id' ? 'Narasi Bab Penutup (ID)' : 'Atelier Close Body (EN)'}
+            label={editLang === 'id' ? 'Narasi Penutup Atelier (ID)' : 'Atelier Close Body (EN)'}
             value={cmsDraft.atelierClose.body[editLang]}
             onChange={(e) =>
               setCmsDraft({
@@ -316,10 +331,15 @@ export function AdminContentView() {
             }
           />
         </div>
-      </section>
+      </motion.section>
 
       {/* Lookbook Plates Manager */}
-      <section className="border border-line bg-elevated p-5 flex flex-col gap-5">
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.24, ease: EASE_OUT_EDITORIAL }}
+        className="border border-line bg-elevated p-5 flex flex-col gap-5"
+      >
         <h2 className="t-title text-ink">Lookbook Plates</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {lookbooksDraft.map((plate, idx) => (
@@ -348,7 +368,7 @@ export function AdminContentView() {
             </div>
           ))}
         </div>
-      </section>
+      </motion.section>
     </form>
   );
 }

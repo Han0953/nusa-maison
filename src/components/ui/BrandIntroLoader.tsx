@@ -46,45 +46,45 @@ export function BrandIntroLoader() {
 
       tl.fromTo(
         monogram,
-        { opacity: 0.35, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.35, ease: 'power3.out' },
+        { opacity: 0.35, scale: 0.92 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' },
         0
       )
         .fromTo(
           eyebrow,
-          { opacity: 0.3, y: 6 },
-          { opacity: 1, y: 0, duration: 0.32, ease: 'power3.out' },
-          0
+          { opacity: 0.3, y: 8 },
+          { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' },
+          0.05
         )
         .fromTo(
           word,
-          { yPercent: 32, opacity: 0.25 },
-          { yPercent: 0, opacity: 1, duration: 0.48, ease: 'power3.out' },
-          0
+          { yPercent: 34, opacity: 0.28 },
+          { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power3.out' },
+          0.04
         )
         .fromTo(
           sub,
-          { opacity: 0.25, y: 6 },
-          { opacity: 1, y: 0, duration: 0.36, ease: 'power3.out' },
-          0.08
+          { opacity: 0.25, y: 8 },
+          { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' },
+          0.16
         )
         .fromTo(
           bar,
-          { scaleX: 0.08 },
-          { scaleX: 1, duration: 0.58, ease: 'power2.inOut' },
-          0.04
+          { scaleX: 0.06 },
+          { scaleX: 1, duration: 1.05, ease: 'power2.inOut' },
+          0.08
         )
         .add(() => {
           curtain.style.pointerEvents = 'none';
-        }, 0.68)
+        }, 1.12)
         .to(
           curtain,
           {
             clipPath: 'inset(0% 0% 100% 0%)',
-            duration: 0.46,
+            duration: 0.72,
             ease: 'power4.inOut',
           },
-          0.7
+          1.15
         );
     },
     { scope: curtainRef }
@@ -95,7 +95,7 @@ export function BrandIntroLoader() {
     if (document.documentElement.getAttribute('data-intro') !== 'active') return;
     const timer = window.setTimeout(() => {
       finishIntroState();
-    }, 2200);
+    }, 3400);
     return () => window.clearTimeout(timer);
   }, []);
 

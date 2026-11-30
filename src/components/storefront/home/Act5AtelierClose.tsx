@@ -13,7 +13,7 @@ export function Act5AtelierClose() {
   return (
     <section
       aria-labelledby="act5-heading"
-      className="relative bg-surface text-ink"
+      className="relative bg-surface text-ink border-b border-line"
     >
       <div className="nm-loom-seam-h h-px w-full bg-border-subtle origin-left" aria-hidden="true" />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14 py-16 sm:py-24 lg:py-28">
@@ -45,7 +45,7 @@ export function Act5AtelierClose() {
                 />
               </div>
               <p className="t-eyebrow text-accent">
-                {locale === 'en' ? 'CHAPTER V · REPAIR & CARE' : 'BAB V · PERAWATAN & ARSIP'}
+                {locale === 'en' ? 'ATELIER CARE · ARCHIVE' : 'PERAWATAN & ARSIP ATELIER'}
               </p>
             </div>
 
@@ -71,16 +71,16 @@ export function Act5AtelierClose() {
               </div>
             </dl>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-5 pt-2">
               <AppLink
                 href={atelierClose.ctaHref}
-                className="inline-flex items-center justify-center min-h-11 px-7 py-3.5 bg-ink text-canvas border border-ink hover:bg-accent hover:border-accent hover:text-accent-ink rounded-[2px] text-sm font-medium tracking-[0.02em] transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.985]"
+                className="nm-btn-primary inline-flex items-center justify-center min-h-11 px-7 py-3.5 bg-ink text-canvas border border-ink rounded-[2px] text-sm font-medium tracking-[0.025em] transition-[color,border-color,transform] duration-300 active:scale-[0.97]"
               >
-                {pick(atelierClose.ctaLabel)}
+                <span className="relative z-10">{pick(atelierClose.ctaLabel)}</span>
               </AppLink>
               <AppLink
                 href="/atelier"
-                className="inline-flex items-center min-h-11 border-b border-accent text-sm font-medium text-ink hover:text-accent transition-colors"
+                className="nm-link-sweep inline-flex items-center min-h-11 border-b border-accent/60 text-sm font-medium text-ink hover:text-accent transition-colors"
               >
                 {t('ctaProvenance')}
               </AppLink>

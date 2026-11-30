@@ -14,17 +14,17 @@ export function Act2Provenance() {
 
   return (
     <section
-      id="bab-asal"
+      id="asal-material"
       aria-labelledby="act2-heading"
       className="relative border-b border-line bg-canvas"
     >
       <div className="nm-loom-seam-h h-px w-full bg-border-subtle origin-left" aria-hidden="true" />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14 py-16 sm:py-24 lg:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Sticky Chronicle Lead & Chapter Index */}
+          {/* Left Sticky Chronicle Lead */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-start gap-5">
             <p className="t-eyebrow text-accent">
-              {locale === 'en' ? 'CHAPTER I · FIBER PROVENANCE' : 'BAB I · HULU MATERIAL'}
+              {locale === 'en' ? 'MATERIAL PROVENANCE · JAVA' : 'HULU MATERIAL · NUSANTARA'}
             </p>
             <h2 id="act2-heading" className="t-display text-ink">
               {pick(provenanceAct.title)}
@@ -58,7 +58,7 @@ export function Act2Provenance() {
             <div className="pt-3">
               <AppLink
                 href="/atelier"
-                className="inline-flex items-center min-h-11 border-b border-accent text-sm font-medium text-ink hover:text-accent transition-colors"
+                className="nm-link-sweep inline-flex items-center min-h-11 border-b border-accent/60 text-sm font-medium text-ink hover:text-accent transition-colors"
               >
                 {t('ctaProvenance')}
               </AppLink>

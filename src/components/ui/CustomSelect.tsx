@@ -257,6 +257,7 @@ export function CustomSelect({
           <motion.div
             ref={menuRef}
             data-nm-select-portal="true"
+            data-lenis-prevent
             variants={variants}
             initial="initial"
             animate="animate"

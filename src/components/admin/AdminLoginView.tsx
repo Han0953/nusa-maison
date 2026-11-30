@@ -77,9 +77,9 @@ export function AdminLoginView() {
       </div>
 
       <motion.main
-        initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(14px)' }}
+        initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(18px)' }}
         animate={{ opacity: 1, transform: 'translateY(0px)' }}
-        transition={{ duration: 0.28, ease: EASE_OUT_EDITORIAL }}
+        transition={{ duration: 0.62, ease: EASE_OUT_EDITORIAL }}
         className="relative mx-auto w-full max-w-md border border-line bg-elevated p-6 sm:p-9 flex flex-col gap-6 my-8"
       >
         <span className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-accent/60" />
@@ -112,9 +112,9 @@ export function AdminLoginView() {
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <motion.div
-            initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(6px)' }}
+            initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(8px)' }}
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            transition={{ duration: 0.22, delay: reducedMotion ? 0 : 0.05, ease: EASE_OUT_EDITORIAL }}
+            transition={{ duration: 0.48, delay: reducedMotion ? 0 : 0.08, ease: EASE_OUT_EDITORIAL }}
           >
             <TextField
               label={locale === 'en' ? 'Admin Email' : 'Email Admin'}
@@ -127,9 +127,9 @@ export function AdminLoginView() {
           </motion.div>
 
           <motion.div
-            initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(6px)' }}
+            initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(8px)' }}
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
-            transition={{ duration: 0.22, delay: reducedMotion ? 0 : 0.1, ease: EASE_OUT_EDITORIAL }}
+            transition={{ duration: 0.48, delay: reducedMotion ? 0 : 0.16, ease: EASE_OUT_EDITORIAL }}
             className="relative"
           >
             <TextField

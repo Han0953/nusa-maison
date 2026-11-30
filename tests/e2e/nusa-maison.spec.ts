@@ -34,12 +34,12 @@ async function assertNoHorizontalOverflow(page: Page) {
 
 async function waitForIntroSettled(page: Page) {
   await expect(page.locator('html')).not.toHaveAttribute('data-intro', 'active', {
-    timeout: 5000,
+    timeout: 6500,
   });
 }
 
-test.describe('NUSA MAISON Phase 1 Full Verification', () => {
-  test('Intro loader trigger rules, desktop storefront flow, custom dropdowns, dual theme, and checkout receipt', async ({
+test.describe('NUSA MAISON Full Verification', () => {
+  test('Intro loader, clean copy (no Bab), horizontal showcase w/ price, hotspot hover, 3D map, back-to-top, and checkout', async ({
     browser,
   }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -49,48 +49,76 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
     // 1. Fresh entry triggers centered NUSA MAISON intro curtain, then clears cleanly
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.nm-intro-curtain')).toBeVisible();
-    await page.waitForTimeout(260);
+    await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'intro-loader.png') });
     await waitForIntroSettled(page);
     await expect(page.locator('.nm-intro-curtain')).toBeHidden();
-    await page.waitForTimeout(550);
+    await page.waitForTimeout(850);
 
     // Reloading page MUST NOT re-trigger intro curtain
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('html')).not.toHaveAttribute('data-intro', 'active');
     await expect(page.locator('.nm-intro-curtain')).toBeHidden();
 
+    // Confirm zero "Bab I / Bab II / Bab III / Chapter" copy remains on storefront home
     await expect(page.locator('h1')).toContainText('Arsitektur Kain Nusantara');
+    await expect(page.locator('main')).not.toContainText(/\bBAB\s+[IVX0-9]+\b/i);
+    await expect(page.locator('main')).not.toContainText(/\bCHAPTER\s+[IVX0-9]+\b/i);
     await assertNoHorizontalOverflow(page);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'hero-light.png') });
 
-    // Check Act 2 Provenance & Act 2b Interactive Tailoring Craft tabs
-    await page.locator('#bab-asal').scrollIntoViewIfNeeded();
+    // Check Provenance & Interactive Tailoring Craft tabs
+    await page.locator('#asal-material').scrollIntoViewIfNeeded();
     await page.getByRole('tab', { name: /Bahu Terstruktur Ringan/i }).click();
     await expect(page.getByText(/Bantalan 0 mm/i)).toBeVisible();
 
-    // Scroll to Act 3 (Collection Peak) and capture
-    await page.locator('#bab-koleksi').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(450);
+    // Scroll to Horizontal Showcase (#sorotan-koleksi) and verify card title & price both show cleanly
+    await page.locator('#sorotan-koleksi').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    await expect(page.locator('#sorotan-koleksi .nm-act3-card').first()).toContainText(/Rp\s/i);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'act3-desktop.png') });
 
-    // Scroll through Act 4 and Act 5
+    // Scroll to Lookbook hotspot (#act4-heading) and hover a "+" pin to inspect specific item card
+    const act4Section = page.locator('section[aria-labelledby="act4-heading"]');
     await page.locator('#act4-heading').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(600);
+    const firstPin = act4Section.locator('button[aria-expanded]').first();
+    await firstPin.scrollIntoViewIfNeeded();
+    await firstPin.hover();
+    await page.waitForTimeout(450);
+    await expect(page.getByRole('link', { name: /Lihat Busana/i }).first()).toBeVisible();
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'lookbook-hover.png') });
+
+    // Scroll to Atelier Close & Interactive 3D Map (#lokasi-atelier)
     await page.locator('#act5-heading').scrollIntoViewIfNeeded();
+    await page.locator('#lokasi-atelier').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(700);
+    await expect(page.locator('#atelier-map-heading')).toBeVisible();
+    await page.getByRole('tab', { name: /Ruang Pas & Arsip Kain/i }).click();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'atelier-map-3d.png') });
+
+    // Scroll to Footer and test Back to Top button
+    const backToTopBtn = page.getByRole('button', { name: /Kembali ke atas/i });
+    await backToTopBtn.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(350);
+    await backToTopBtn.click();
+    await page.waitForTimeout(1550);
+    const topY = await page.evaluate(() => window.scrollY);
+    expect(topY).toBeLessThan(80);
     await assertNoHorizontalOverflow(page);
 
     // 2. Toggle to Dark Theme (Jelaga) and capture Hero
     const header = page.getByRole('banner');
-    await page.evaluate(() => window.scrollTo(0, 0));
     await header.getByRole('button', { name: /Beralih ke tema Jelaga/i }).click();
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(550);
     const metaTheme = await page.locator('meta[name="color-scheme"]').getAttribute('content');
     expect(metaTheme).toBe('dark');
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'hero-dark.png') });
 
     // Toggle back to Light Theme
     await header.getByRole('button', { name: /Beralih ke tema Kapur/i }).click();
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(500);
 
     // 3. Language EN & Currency USD check
     await header.getByRole('button', { name: /Bahasa: ID/i }).click();
@@ -103,7 +131,7 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
     await header.getByRole('button', { name: /Language: EN/i }).click();
     await header.getByRole('button', { name: /Mata uang: USD/i }).click();
 
-    // 4. Collections + Custom Dropdown Sort + Internal link home MUST NOT re-trigger intro
+    // 4. Collections + Audited Typography + Custom Dropdown Sort
     await page.getByRole('link', { name: 'Lihat Koleksi Musim Ini' }).first().click();
     await page.waitForURL('**/collections');
     await expect(page.locator('h1')).toContainText('Koleksi');
@@ -112,13 +140,14 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
     await page.getByRole('option', { name: 'Harga: Terendah' }).click();
     await expect(page).toHaveURL(/sort=price-asc/);
     await assertNoHorizontalOverflow(page);
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(750);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'catalog.png') });
 
     // 5. PDP: size validation reminder -> Size Guide -> Escape -> add to bag -> checkout
     await page.getByRole('link', { name: 'Mantel Beskap Soga' }).first().click();
     await page.waitForURL('**/products/soga-beskap-structured-coat');
     await expect(page.locator('h1')).toContainText('Mantel Beskap Soga');
+    await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'pdp.png') });
 
     // Click Add to Bag without choosing size
@@ -163,7 +192,7 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
     await page.getByRole('button', { name: 'Buat Pesanan Simulasi' }).click();
     await page.waitForURL('**/orders/NM-2026-*');
     await expect(page.locator('h1')).toContainText('NM-2026-0002');
-    await page.waitForTimeout(260);
+    await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'checkout-receipt.png') });
 
     // 7. Lookbook, Atelier, Policies zero errors & zero overflow
@@ -185,7 +214,7 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
 
     await page.goto('/', { waitUntil: 'networkidle' });
     await waitForIntroSettled(page);
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(950);
     await assertNoHorizontalOverflow(page);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile-home.png') });
 
@@ -221,7 +250,7 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
     // 1. Unauthenticated /admin redirects to /admin/login
     await page.goto('/admin', { waitUntil: 'networkidle' });
     await page.waitForURL('**/admin/login**');
-    await page.waitForTimeout(320);
+    await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'admin-login.png') });
 
     // 2. Wrong password returns 401 banner + toggle password visibility works
@@ -238,7 +267,7 @@ test.describe('NUSA MAISON Phase 1 Full Verification', () => {
     await page.getByRole('button', { name: 'Masuk ke CMS' }).click();
     await page.waitForURL('**/admin');
     await expect(page.locator('h1')).toContainText('Ringkasan');
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(750);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'admin-dashboard.png') });
 
     // 4. Edit homepage hero headline & verify live on /

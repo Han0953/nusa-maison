@@ -1,13 +1,11 @@
 'use client';
 
-import { Plus } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
-import { motion, useReducedMotion } from 'motion/react';
 import { useMemo } from 'react';
 import { AppImage } from '@/components/adapters/AppImage';
 import { AppLink } from '@/components/adapters/AppLink';
+import { LookbookHotspotPin } from '@/components/storefront/LookbookHotspotPin';
 import { Button } from '@/components/ui/Button';
-import { SPRING_TACTILE } from '@/lib/motion';
 import { useDemoStore } from '@/lib/store';
 import { useOverlayUI, usePreferences } from '@/providers/AppProviders';
 
@@ -15,7 +13,6 @@ export function Act4Silhouettes() {
   const { state } = useDemoStore();
   const { locale, pick, t } = usePreferences();
   const { openLook } = useOverlayUI();
-  const reducedMotion = Boolean(useReducedMotion());
 
   const plates = useMemo(() => {
     const selected = state.cms.silhouetteAct.plateIds
@@ -34,7 +31,7 @@ export function Act4Silhouettes() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-8">
           <div className="flex flex-col gap-2.5 max-w-2xl">
             <p className="t-eyebrow text-accent">
-              {locale === 'en' ? 'CHAPTER IV · LOOKBOOK IN PLACE' : 'BAB IV · STUDI RUANG & GERAK'}
+              {locale === 'en' ? 'LOOKBOOK · ARCHITECTURAL SPACE' : 'LOOKBOOK · STUDI RUANG & GERAK'}
             </p>
             <h2 id="act4-heading" className="t-display text-ink">
               {pick(state.cms.silhouetteAct.title)}
@@ -47,7 +44,7 @@ export function Act4Silhouettes() {
           </div>
           <AppLink
             href="/lookbook"
-            className="text-sm font-medium text-ink border-b border-accent pb-1 hover:text-accent w-fit shrink-0"
+            className="nm-link-sweep text-sm font-medium text-ink border-b border-accent/60 pb-1 hover:text-accent w-fit shrink-0"
           >
             {locale === 'en' ? 'Open Seasonal Lookbook' : 'Buka Lookbook Musiman'}
           </AppLink>
@@ -69,42 +66,33 @@ export function Act4Silhouettes() {
               >
                 <div
                   className={clsx(
-                    'relative bg-surface overflow-hidden',
+                    'relative bg-surface overflow-visible',
                     index === 2 && 'lg:col-span-7'
                   )}
                 >
-                  <AppImage
-                    src={plate.imageSrc}
-                    alt={pick(plate.imageAlt)}
-                    width={plate.width}
-                    height={plate.height}
-                    className="w-full h-auto object-cover transition-transform duration-700 ease-out hover:scale-[1.015]"
-                  />
+                  <div className="overflow-hidden bg-surface">
+                    <AppImage
+                      src={plate.imageSrc}
+                      alt={pick(plate.imageAlt)}
+                      width={plate.width}
+                      height={plate.height}
+                      className="w-full h-auto object-cover transition-transform duration-700 ease-out hover:scale-[1.015]"
+                    />
+                  </div>
 
-                  {/* Desktop Interactive Hotspot Pins (>= 44x44px hit target) */}
+                  {/* Desktop Interactive Hotspot Pins (>= 44x44px hit target + hover product card) */}
                   <div className="hidden md:block">
                     {plate.pins.map((pin) => {
                       const product = state.products.find((p) => p.id === pin.productId);
                       if (!product) return null;
                       return (
-                        <motion.button
+                        <LookbookHotspotPin
                           key={`${plate.id}-${pin.productId}`}
-                          type="button"
-                          onClick={() => openLook(plate.id)}
-                          aria-label={`${pick(product.name)}: ${t('ctaShopLook')}`}
-                          whileHover={reducedMotion ? undefined : { scale: 1.12 }}
-                          whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-                          transition={SPRING_TACTILE}
-                          style={{
-                            left: `${pin.xPercent}%`,
-                            top: `${pin.yPercent}%`,
-                          }}
-                          className="absolute -translate-x-1/2 -translate-y-1/2 min-w-11 min-h-11 flex items-center justify-center group"
-                        >
-                          <span className="w-7 h-7 rounded-full bg-canvas/95 text-ink border border-control flex items-center justify-center group-hover:border-accent group-hover:bg-elevated transition-colors">
-                            <Plus size={14} weight="light" aria-hidden="true" />
-                          </span>
-                        </motion.button>
+                          pin={pin}
+                          product={product}
+                          plateId={plate.id}
+                          onInspectLook={openLook}
+                        />
                       );
                     })}
                   </div>

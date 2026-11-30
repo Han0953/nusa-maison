@@ -16,6 +16,7 @@ import {
   DURATIONS,
   EASE_OUT_EDITORIAL,
   ERROR_SHAKE_KEYFRAMES,
+  sectionRevealProps,
   SPRING_PILL,
   SPRING_TACTILE,
 } from '@/lib/motion';
@@ -232,10 +233,10 @@ export function ProductDetailView({ slug }: { slug: string }) {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeColorway?.code ?? 'default'}
-              initial={reducedMotion ? undefined : { opacity: 0.7 }}
-              animate={{ opacity: 1 }}
-              exit={reducedMotion ? undefined : { opacity: 0.7 }}
-              transition={{ duration: DURATIONS.hover, ease: EASE_OUT_EDITORIAL }}
+              initial={reducedMotion ? undefined : { opacity: 0.45, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? undefined : { opacity: 0.45 }}
+              transition={{ duration: DURATIONS.swap, ease: EASE_OUT_EDITORIAL }}
               className="hidden md:flex flex-col gap-5"
             >
               {galleryMedia.map((media, idx) => (
@@ -252,9 +253,9 @@ export function ProductDetailView({ slug }: { slug: string }) {
                     width={media.width}
                     height={media.height}
                     priority={idx === 0 ? 'high' : 'default'}
-                    className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                    className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
-                  <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-canvas/85 text-ink opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="absolute bottom-3 right-3 inline-flex items-center justify-center w-9 h-9 bg-canvas/90 border border-line text-ink opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <MagnifyingGlassPlus size={16} weight="light" aria-hidden="true" />
                   </span>
                 </button>
@@ -264,9 +265,14 @@ export function ProductDetailView({ slug }: { slug: string }) {
         </div>
 
         {/* Right: Sticky Purchase Column */}
-        <div className="md:col-span-5 md:sticky md:top-24 flex flex-col gap-6">
+        <motion.div
+          initial={reducedMotion ? undefined : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURATIONS.reveal, ease: EASE_OUT_EDITORIAL }}
+          className="md:col-span-5 md:sticky md:top-24 flex flex-col gap-6"
+        >
           <div className="flex flex-col gap-2 border-b border-line pb-5">
-            <p className="t-meta uppercase text-accent">{product.collectionTag}</p>
+            <p className="t-eyebrow text-accent">{product.collectionTag}</p>
             <h1 className="t-display text-ink">{pick(product.name)}</h1>
             <p className="text-sm text-ink-muted">{pick(product.subtitle)}</p>
             <PriceTag amount={product.price} className="text-lg font-medium text-ink pt-1" />
@@ -489,12 +495,13 @@ export function ProductDetailView({ slug }: { slug: string }) {
               },
             ]}
           />
-        </div>
+        </motion.div>
       </div>
 
       {/* Paired Garments: Lengkapi Siluet */}
       {pairedProducts.length > 0 && (
-        <section
+        <motion.section
+          {...sectionRevealProps(reducedMotion)}
           aria-labelledby="paired-heading"
           className="border-t border-line pt-12 flex flex-col gap-8"
         >
@@ -506,7 +513,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
               <ProductCard key={paired.id} product={paired} />
             ))}
           </div>
-        </section>
+        </motion.section>
       )}
 
       {/* Size Guide Modal */}

@@ -12,13 +12,13 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-ink text-canvas border border-ink hover:bg-accent hover:border-accent hover:text-accent-ink px-6 py-3 min-h-11 rounded-[2px]',
+    'nm-btn-primary bg-ink text-canvas border border-ink px-6 py-3 min-h-11 rounded-[2px]',
   secondary:
-    'bg-transparent text-ink border border-control hover:border-ink hover:bg-surface px-5 py-3 min-h-11 rounded-[2px]',
+    'nm-btn-secondary bg-transparent text-ink border border-control px-5 py-3 min-h-11 rounded-[2px]',
   quiet:
-    'bg-transparent text-ink-muted hover:text-ink hover:bg-surface px-3.5 py-2.5 min-h-11 rounded-[2px]',
+    'nm-interactive-chip bg-transparent text-ink-muted hover:text-ink hover:bg-surface px-3.5 py-2.5 min-h-11 rounded-[2px]',
   link:
-    'bg-transparent text-ink border-b border-accent pb-1 pt-2 px-0 min-h-11 rounded-none hover:text-accent',
+    'nm-link-sweep bg-transparent text-ink border-b border-accent/60 pb-1 pt-2 px-0 min-h-11 rounded-none hover:text-accent',
 };
 
 export function Button({
@@ -39,14 +39,14 @@ export function Button({
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={clsx(
-        'inline-flex items-center justify-center gap-2 text-sm font-medium tracking-[0.02em] transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.985] disabled:opacity-45 disabled:active:scale-100',
+        'group inline-flex items-center justify-center gap-2 text-sm font-medium tracking-[0.025em] transition-[color,border-color,transform] duration-300 ease-out active:scale-[0.97] disabled:opacity-45 disabled:active:scale-100',
         VARIANT_CLASSES[variant],
         fullWidth && 'w-full',
         className
       )}
       {...rest}
     >
-      {children}
+      <span className="relative z-10 inline-flex items-center justify-center gap-2">{children}</span>
     </button>
   );
 }
@@ -68,7 +68,7 @@ export function IconButton({
       type={type}
       aria-label={ariaLabel}
       className={clsx(
-        'inline-flex items-center justify-center min-w-11 min-h-11 rounded-[2px] text-ink transition-[background-color,color,transform] duration-150 ease-out hover:bg-surface active:scale-[0.985] disabled:opacity-45',
+        'nm-interactive-chip inline-flex items-center justify-center min-w-11 min-h-11 rounded-[2px] text-ink hover:bg-surface active:scale-[0.94] disabled:opacity-45',
         className
       )}
       {...rest}

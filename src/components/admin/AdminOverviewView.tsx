@@ -101,14 +101,14 @@ export function AdminOverviewView() {
         {metrics.map((m, idx) => (
           <motion.div
             key={m.label}
-            initial={reducedMotion ? undefined : { opacity: 0.4, transform: 'translateY(6px)' }}
+            initial={reducedMotion ? undefined : { opacity: 0.35, transform: 'translateY(12px)' }}
             animate={{ opacity: 1, transform: 'translateY(0px)' }}
             transition={{
-              duration: 0.18,
-              delay: reducedMotion ? 0 : idx * 0.025,
+              duration: 0.5,
+              delay: reducedMotion ? 0 : idx * 0.06,
               ease: EASE_OUT_EDITORIAL,
             }}
-            className="border border-line bg-elevated p-4 sm:p-5 flex flex-col gap-1.5"
+            className="border border-line bg-elevated p-4 sm:p-5 flex flex-col gap-1.5 transition-colors duration-300 hover:border-control"
           >
             <p className="t-eyebrow text-ink-muted">{m.label}</p>
             <p className="font-serif text-3xl font-normal text-ink tabular-nums">{m.value}</p>
@@ -119,7 +119,12 @@ export function AdminOverviewView() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Low Stock Table */}
-        <section className="lg:col-span-6 border border-line bg-elevated p-5 flex flex-col gap-4">
+        <motion.section
+          initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(14px)' }}
+          animate={{ opacity: 1, transform: 'translateY(0px)' }}
+          transition={{ duration: 0.56, delay: reducedMotion ? 0 : 0.14, ease: EASE_OUT_EDITORIAL }}
+          className="lg:col-span-6 border border-line bg-elevated p-5 flex flex-col gap-4"
+        >
           <div className="flex items-center justify-between gap-2">
             <h2 className="t-title text-ink">
               {locale === 'en' ? 'Low Stock Variants' : 'Varian Stok Menipis'}
@@ -173,10 +178,15 @@ export function AdminOverviewView() {
               </table>
             </div>
           )}
-        </section>
+        </motion.section>
 
         {/* Fulfillment Action Queue */}
-        <section className="lg:col-span-6 border border-line bg-elevated p-5 flex flex-col gap-4">
+        <motion.section
+          initial={reducedMotion ? undefined : { opacity: 0, transform: 'translateY(14px)' }}
+          animate={{ opacity: 1, transform: 'translateY(0px)' }}
+          transition={{ duration: 0.56, delay: reducedMotion ? 0 : 0.2, ease: EASE_OUT_EDITORIAL }}
+          className="lg:col-span-6 border border-line bg-elevated p-5 flex flex-col gap-4"
+        >
           <div className="flex items-center justify-between gap-2">
             <h2 className="t-title text-ink">
               {locale === 'en' ? 'Fulfillment Queue' : 'Antrean Pemenuhan Pesanan'}
@@ -224,7 +234,7 @@ export function AdminOverviewView() {
               ))}
             </ul>
           )}
-        </section>
+        </motion.section>
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { BrandWordmark } from '@/components/ui/BrandMark';
 import { EmptyState, OrderStatusBadge } from '@/components/ui/Feedback';
 import { formatMoney } from '@/lib/currency';
-import { pageEnterVariants } from '@/lib/motion';
+import { DURATIONS, EASE_OUT_EDITORIAL, pageEnterVariants } from '@/lib/motion';
 import { useDemoStore } from '@/lib/store';
 import { usePreferences } from '@/providers/AppProviders';
 
@@ -65,7 +65,7 @@ export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
         <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
           <div className="flex flex-col gap-2">
             <BrandWordmark />
-            <p className="t-meta uppercase text-accent pt-2">{t('receiptHeading')}</p>
+            <p className="t-eyebrow text-accent pt-2">{t('receiptHeading')}</p>
             <h1 className="t-display text-ink tabular-nums">{order.orderNumber}</h1>
             <p className="text-xs text-ink-muted">
               {new Date(order.createdAt).toLocaleString(locale === 'en' ? 'en-US' : 'id-ID', {
@@ -91,8 +91,14 @@ export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
 
         {/* Line Items */}
         <ul className="divide-y divide-line border-t border-b border-line">
-          {order.items.map((item) => (
-            <li key={item.sku} className="py-4 flex items-center gap-4">
+          {order.items.map((item, idx) => (
+            <motion.li
+              key={item.sku}
+              initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATIONS.hover, delay: reducedMotion ? 0 : idx * 0.06, ease: EASE_OUT_EDITORIAL }}
+              className="py-4 flex items-center gap-4"
+            >
               <AppImage
                 src={item.thumbnailSrc}
                 alt={pick(item.name)}
@@ -115,14 +121,14 @@ export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
                   order.currency
                 )}
               </span>
-            </li>
+            </motion.li>
           ))}
         </ul>
 
         {/* Customer & Totals Split */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 text-sm">
           <div className="flex flex-col gap-1.5">
-            <h2 className="t-meta uppercase text-ink-muted mb-1">
+            <h2 className="t-eyebrow text-ink-muted mb-1">
               {locale === 'en' ? 'Delivery Destination' : 'Tujuan Pengiriman'}
             </h2>
             <p className="font-medium text-ink">{order.customer.fullName}</p>

@@ -1,7 +1,8 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import { EASE_OUT_EDITORIAL } from '@/lib/motion';
+import { dispatchLenisScrollTo } from '@/components/ui/LenisProvider';
+import { DURATIONS, EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { usePreferences } from '@/providers/AppProviders';
 
 export function PoliciesView() {
@@ -45,32 +46,47 @@ export function PoliciesView() {
 
   return (
     <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 flex flex-col gap-12">
-      <header className="border-b border-line pb-8 flex flex-col gap-3">
-        <p className="t-meta uppercase text-accent">NUSA MAISON</p>
+      <motion.header
+        initial={reducedMotion ? undefined : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.reveal, ease: EASE_OUT_EDITORIAL }}
+        className="border-b border-line pb-8 flex flex-col gap-3"
+      >
+        <p className="t-eyebrow text-accent">NUSA MAISON</p>
         <h1 className="t-display text-ink">{t('navPolicies')}</h1>
-      </header>
+      </motion.header>
 
-      <nav aria-label="Daftar Kebijakan" className="flex flex-wrap gap-3 border-b border-line pb-6">
+      <motion.nav
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.1, ease: EASE_OUT_EDITORIAL }}
+        aria-label="Daftar Kebijakan"
+        className="flex flex-wrap gap-3 border-b border-line pb-6"
+      >
         {sections.map((sec) => (
           <a
             key={sec.id}
             href={`#${sec.id}`}
-            className="min-h-10 px-3.5 py-2 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface inline-flex items-center"
+            onClick={(e) => {
+              e.preventDefault();
+              dispatchLenisScrollTo({ target: `#${sec.id}`, offset: -96 });
+            }}
+            className="nm-interactive-chip min-h-10 px-3.5 py-2 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface inline-flex items-center"
           >
             {sec.title}
           </a>
         ))}
-      </nav>
+      </motion.nav>
 
       <div className="flex flex-col gap-12">
         {sections.map((sec, idx) => (
           <motion.section
             key={sec.id}
             id={sec.id}
-            initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+            initial={reducedMotion ? undefined : { opacity: 0, y: 18 }}
             whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: reducedMotion ? 0 : idx * 0.04, ease: EASE_OUT_EDITORIAL }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={{ duration: DURATIONS.reveal, delay: reducedMotion ? 0 : idx * 0.06, ease: EASE_OUT_EDITORIAL }}
             className="scroll-mt-24 flex flex-col gap-3 border-b border-line pb-10"
           >
             <span className="t-index text-base text-accent">0{idx + 1}</span>

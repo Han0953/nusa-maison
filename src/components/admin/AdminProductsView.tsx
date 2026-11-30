@@ -300,14 +300,14 @@ export function AdminProductsView() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="inline-flex items-center gap-1">
-                        <button
+                          <button
                           type="button"
                           aria-label={`${locale === 'en' ? 'Edit' : 'Ubah'} ${pick(product.name)}`}
                           onClick={() => {
                             setEditorError(null);
                             setEditing(structuredClone(product));
                           }}
-                          className="min-w-10 min-h-10 inline-flex items-center justify-center border border-line hover:border-ink rounded-[2px]"
+                          className="nm-interactive-chip min-w-10 min-h-10 inline-flex items-center justify-center border border-line hover:border-ink rounded-[2px]"
                         >
                           <PencilSimple size={15} weight="light" aria-hidden="true" />
                         </button>
@@ -315,7 +315,7 @@ export function AdminProductsView() {
                           type="button"
                           aria-label={`${locale === 'en' ? 'Duplicate' : 'Duplikasi'} ${pick(product.name)}`}
                           onClick={() => duplicateProductAction(product.id)}
-                          className="min-w-10 min-h-10 inline-flex items-center justify-center border border-line hover:border-ink rounded-[2px]"
+                          className="nm-interactive-chip min-w-10 min-h-10 inline-flex items-center justify-center border border-line hover:border-ink rounded-[2px]"
                         >
                           <Copy size={15} weight="light" aria-hidden="true" />
                         </button>
@@ -364,7 +364,7 @@ export function AdminProductsView() {
                   onChange={(e) => setEditing({ ...editing, featured: e.target.checked })}
                   className="accent-[var(--accent)]"
                 />
-                <span>{locale === 'en' ? 'Featured in Home Act 3' : 'Unggulan di Beranda Bab 3'}</span>
+                <span>{locale === 'en' ? 'Featured in Home Showcase' : 'Unggulan di Sorotan Beranda'}</span>
               </label>
             </div>
 

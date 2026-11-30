@@ -115,27 +115,26 @@ export function Act3CollectionPeak() {
 
   return (
     <section
-      id="bab-koleksi"
+      id="sorotan-koleksi"
       aria-labelledby="act3-heading"
       className="nm-act3-section relative border-b border-line bg-surface/40 overflow-hidden"
     >
       <div className="nm-loom-seam-h h-px w-full bg-border-subtle origin-left" aria-hidden="true" />
 
-      {/* Desktop Pinned Horizontal Showcase (>= 1024px) */}
-      <div className="hidden lg:flex lg:min-h-[92svh] lg:flex-col lg:justify-center py-12">
-        <div className="mx-auto w-full max-w-[1440px] px-14 mb-6 flex items-end justify-between gap-8">
-          <div className="max-w-lg flex flex-col gap-3">
-            <p className="t-eyebrow text-accent">
-              {locale === 'en' ? 'CHAPTER III · SILHOUETTE STUDY' : 'BAB III · KURASI SILUET'}
-            </p>
-            <h2 id="act3-heading" className="t-display text-ink">
-              {pick(state.cms.collectionAct.title)}
-            </h2>
-            <p className="t-body text-sm text-ink-muted">{pick(state.cms.collectionAct.body)}</p>
-          </div>
-          <div className="flex flex-col items-end gap-2 shrink-0">
+      {/* Desktop Pinned Horizontal Showcase (>= 1024px): title omitted so image, garment name, and price remain fully visible */}
+      <div className="hidden lg:flex lg:h-[100svh] lg:min-h-[640px] lg:flex-col lg:justify-center pt-20 pb-8">
+        <h2 id="act3-heading" className="sr-only">
+          {pick(state.cms.collectionAct.title)}
+        </h2>
+
+        {/* Compact Scrubbed Progress Strip */}
+        <div className="mx-auto w-full max-w-[1440px] px-14 mb-5 flex items-center justify-between gap-6">
+          <span className="t-eyebrow text-ink-muted">
+            {locale === 'en' ? 'SEASONAL ARCHIVE · AW26' : 'ARSIP MUSIM · AW26'}
+          </span>
+          <div className="flex items-center gap-4 shrink-0">
             <div className="nm-act3-counter t-eyebrow text-ink-muted tabular-nums">
-              {featuredProducts.length} {locale === 'en' ? 'Featured Pieces' : 'Siluet Unggulan'}
+              {featuredProducts.length} {locale === 'en' ? 'Silhouettes' : 'Siluet'}
             </div>
             <div className="w-40 h-px bg-line overflow-hidden" aria-hidden="true">
               <div className="nm-act3-progress w-full h-full bg-accent origin-left scale-x-0" />
@@ -145,7 +144,7 @@ export function Act3CollectionPeak() {
 
         <div className="w-full overflow-hidden">
           <div
-            className="nm-act3-track flex items-stretch gap-8 pl-14 pr-20"
+            className="nm-act3-track flex items-start gap-7 pl-14 pr-20"
             style={{ willChange: 'transform' }}
           >
             {featuredProducts.map((product, idx) => {
@@ -153,7 +152,7 @@ export function Act3CollectionPeak() {
               return (
                 <article
                   key={product.id}
-                  className="nm-act3-card shrink-0 w-[34vw] xl:w-[30vw] max-w-[440px] flex flex-col gap-3.5"
+                  className="nm-act3-card shrink-0 w-[29vw] xl:w-[26vw] max-w-[380px] flex flex-col gap-3"
                 >
                   <div className="flex items-center justify-between text-xs text-ink-muted">
                     <span className="t-index text-base text-accent">{ROMAN_INDICES[idx] ?? idx + 1}</span>
@@ -161,27 +160,28 @@ export function Act3CollectionPeak() {
                   </div>
                   <AppLink
                     href={`/products/${product.slug}`}
-                    className="group block bg-surface overflow-hidden"
+                    className="group block w-full h-[54svh] max-h-[480px] min-h-[280px] bg-surface overflow-hidden"
                   >
                     <AppImage
                       src={media.src}
                       alt={pick(media.alt)}
                       width={media.width}
                       height={media.height}
-                      className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </AppLink>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <div className="min-w-0">
-                      <AppLink
-                        href={`/products/${product.slug}`}
-                        className="font-serif text-xl text-ink hover:text-accent block truncate transition-colors"
-                      >
-                        {pick(product.name)}
-                      </AppLink>
-                      <p className="text-xs text-ink-muted truncate">{pick(product.subtitle)}</p>
-                    </div>
-                    <PriceTag amount={product.price} className="text-sm text-ink shrink-0" />
+                  <div className="flex flex-col gap-1 pt-0.5">
+                    <AppLink
+                      href={`/products/${product.slug}`}
+                      className="font-serif text-xl xl:text-[1.35rem] leading-tight text-ink hover:text-accent block truncate transition-colors duration-300"
+                    >
+                      {pick(product.name)}
+                    </AppLink>
+                    <p className="text-xs text-ink-muted truncate">{pick(product.subtitle)}</p>
+                    <PriceTag
+                      amount={product.price}
+                      className="text-sm font-medium text-ink tabular-nums pt-0.5 block"
+                    />
                   </div>
                 </article>
               );
@@ -199,9 +199,7 @@ export function Act3CollectionPeak() {
       >
         <div className="flex items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <p className="t-eyebrow text-accent">
-              {locale === 'en' ? 'CHAPTER III · SILHOUETTES' : 'BAB III · SILUET INTI'}
-            </p>
+            <p className="t-eyebrow text-accent">ARSIP AW26</p>
             <h2 className="t-display text-ink">{pick(state.cms.collectionAct.title)}</h2>
             <p className="text-sm text-ink-muted max-w-md">{pick(state.cms.collectionAct.body)}</p>
           </div>
@@ -238,7 +236,7 @@ export function Act3CollectionPeak() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${idx + 1} / ${featuredProducts.length}: ${pick(product.name)}`}
-                className="shrink-0 w-[78vw] sm:w-[46vw] snap-center flex flex-col gap-3"
+                className="shrink-0 w-[78vw] sm:w-[46vw] snap-center flex flex-col gap-2.5"
               >
                 <AppLink href={`/products/${product.slug}`} className="block bg-surface overflow-hidden">
                   <AppImage
@@ -249,17 +247,15 @@ export function Act3CollectionPeak() {
                     className="w-full h-auto object-cover"
                   />
                 </AppLink>
-                <div className="flex items-baseline justify-between gap-3">
-                  <div className="min-w-0">
-                    <AppLink
-                      href={`/products/${product.slug}`}
-                      className="font-serif text-lg text-ink hover:text-accent truncate block"
-                    >
-                      {pick(product.name)}
-                    </AppLink>
-                    <p className="text-xs text-ink-muted truncate">{pick(product.subtitle)}</p>
-                  </div>
-                  <PriceTag amount={product.price} className="text-sm text-ink shrink-0" />
+                <div className="flex flex-col gap-0.5">
+                  <AppLink
+                    href={`/products/${product.slug}`}
+                    className="font-serif text-lg text-ink hover:text-accent truncate block"
+                  >
+                    {pick(product.name)}
+                  </AppLink>
+                  <p className="text-xs text-ink-muted truncate">{pick(product.subtitle)}</p>
+                  <PriceTag amount={product.price} className="text-sm font-medium text-ink pt-0.5" />
                 </div>
               </article>
             );
@@ -285,7 +281,7 @@ export function Act3CollectionPeak() {
                 <span
                   aria-hidden="true"
                   className={clsx(
-                    'block h-1.5 transition-[width,background-color] duration-200',
+                    'block h-1.5 transition-[width,background-color] duration-300',
                     active ? 'w-6 bg-accent' : 'w-2 bg-control/60'
                   )}
                 />

@@ -451,7 +451,7 @@ html[data-intro="active"] body {
 }
 
 ::view-transition-new(root) {
-  animation: nm-theme-fade 360ms var(--ease-out-editorial) both;
+  animation: nm-theme-fade 520ms var(--ease-out-editorial) both;
 }
 
 @keyframes nm-theme-fade {
@@ -470,12 +470,90 @@ html[data-intro="active"] body {
 .theme-transitioning footer,
 .theme-transitioning aside {
   transition:
-    background-color 300ms var(--ease-out-editorial),
-    color 300ms var(--ease-out-editorial),
-    border-color 300ms var(--ease-out-editorial);
+    background-color 480ms var(--ease-out-editorial),
+    color 480ms var(--ease-out-editorial),
+    border-color 480ms var(--ease-out-editorial);
+}
+
+/* Non-Flat Tactile Button Curtains & Editorial Micro-Interactions */
+.nm-btn-primary,
+.nm-btn-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.nm-btn-primary::before,
+.nm-btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(104%);
+  transition: transform 440ms var(--ease-out-editorial);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nm-btn-primary::before {
+  background-color: var(--accent);
+}
+
+.nm-btn-secondary::before {
+  background-color: var(--bg-surface);
+}
+
+.nm-link-sweep {
+  position: relative;
+}
+
+.nm-link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out-editorial);
+  pointer-events: none;
+}
+
+.nm-interactive-chip {
+  transition:
+    background-color 280ms var(--ease-out-editorial),
+    color 280ms var(--ease-out-editorial),
+    border-color 280ms var(--ease-out-editorial),
+    transform 240ms var(--ease-out-editorial);
+}
+
+.nm-interactive-chip:active:not(:disabled) {
+  transform: scale(0.965);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .nm-btn-primary:hover:not(:disabled)::before,
+  .nm-btn-secondary:hover:not(:disabled)::before {
+    transform: translateY(0%);
+  }
+
+  .nm-btn-primary:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .nm-btn-secondary:hover:not(:disabled) {
+    border-color: var(--ink-primary);
+  }
+
+  .nm-link-sweep:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nm-interactive-chip:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
   .product-card-media:hover .product-card-hover-img {
     opacity: 1;
     transform: scale(1.03);
@@ -495,6 +573,13 @@ html[data-intro="active"] body {
   .theme-transitioning main,
   .theme-transitioning footer,
   .theme-transitioning aside {
+    transition: none !important;
+  }
+
+  .nm-btn-primary::before,
+  .nm-btn-secondary::before,
+  .nm-link-sweep::after,
+  .nm-interactive-chip {
     transition: none !important;
   }
 }

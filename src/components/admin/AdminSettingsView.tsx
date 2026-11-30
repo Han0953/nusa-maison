@@ -113,7 +113,12 @@ export function AdminSettingsView() {
       </AnimatePresence>
 
       {/* Theme 3-State Selector */}
-      <section className="border border-line bg-elevated p-5 flex flex-col gap-4">
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.05, ease: EASE_OUT_EDITORIAL }}
+        className="border border-line bg-elevated p-5 flex flex-col gap-4"
+      >
         <h2 className="t-title text-ink">{t('themeLabel')}</h2>
         <p className="text-xs text-ink-muted">
           {locale === 'en'
@@ -135,10 +140,16 @@ export function AdminSettingsView() {
             }}
           />
         </div>
-      </section>
+      </motion.section>
 
       {/* Store & Shipping Form */}
-      <form onSubmit={handleSaveSettings} className="border border-line bg-elevated p-5 flex flex-col gap-5">
+      <motion.form
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.12, ease: EASE_OUT_EDITORIAL }}
+        onSubmit={handleSaveSettings}
+        className="border border-line bg-elevated p-5 flex flex-col gap-5"
+      >
         <h2 className="t-title text-ink">
           {locale === 'en' ? 'Currency & Shipping Rules' : 'Aturan Mata Uang & Pengiriman'}
         </h2>
@@ -205,10 +216,15 @@ export function AdminSettingsView() {
             {locale === 'en' ? 'Save Store Settings' : 'Simpan Pengaturan Toko'}
           </Button>
         </div>
-      </form>
+      </motion.form>
 
       {/* Promo Codes */}
-      <section className="border border-line bg-elevated p-5 flex flex-col gap-4">
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.18, ease: EASE_OUT_EDITORIAL }}
+        className="border border-line bg-elevated p-5 flex flex-col gap-4"
+      >
         <h2 className="t-title text-ink">
           {locale === 'en' ? 'Promo Codes' : 'Kode Promo'}
         </h2>
@@ -224,7 +240,7 @@ export function AdminSettingsView() {
               <button
                 type="button"
                 onClick={() => togglePromoActiveAction(promo.code)}
-                className="min-h-9 px-3 border border-control rounded-[2px] text-xs font-medium"
+                className="nm-interactive-chip min-h-9 px-3 border border-control rounded-[2px] text-xs font-medium hover:bg-surface"
               >
                 {promo.active
                   ? locale === 'en'
@@ -264,10 +280,15 @@ export function AdminSettingsView() {
             {locale === 'en' ? 'Add Promo' : 'Tambah Promo'}
           </Button>
         </div>
-      </section>
+      </motion.section>
 
       {/* Reset Demo Sandbox */}
-      <section className="border border-danger/50 bg-elevated p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <motion.section
+        initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DURATIONS.page, delay: reducedMotion ? 0 : 0.24, ease: EASE_OUT_EDITORIAL }}
+        className="border border-danger/50 bg-elevated p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+      >
         <div className="flex flex-col gap-1">
           <h2 className="t-title text-ink">
             {locale === 'en' ? 'Reset Demo Data' : 'Reset Data Demo'}
@@ -282,7 +303,7 @@ export function AdminSettingsView() {
           <ArrowCounterClockwise size={16} weight="light" aria-hidden="true" />
           <span>{locale === 'en' ? 'Reset All Demo Data' : 'Reset Semua Data Demo ke Bawaan Awal'}</span>
         </Button>
-      </section>
+      </motion.section>
 
       <ModalDialog
         open={resetModalOpen}
