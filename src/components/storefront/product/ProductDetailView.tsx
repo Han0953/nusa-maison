@@ -12,6 +12,7 @@ import { SegmentedControl } from '@/components/ui/InteractiveControls';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, PriceTag, StatusBadge } from '@/components/ui/Feedback';
 import { ModalDialog } from '@/components/ui/Overlays';
+import { ProductDetailSkeleton } from '@/components/ui/Skeletons';
 import {
   DURATIONS,
   EASE_OUT_EDITORIAL,
@@ -69,16 +70,7 @@ export function ProductDetailView({ slug }: { slug: string }) {
   const reducedMotion = Boolean(useReducedMotion());
 
   if (!hydrated && !product) {
-    return (
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-12 gap-10">
-        <div className="md:col-span-7 aspect-[3/4] bg-surface animate-pulse" />
-        <div className="md:col-span-5 flex flex-col gap-4 animate-pulse">
-          <div className="h-8 w-2/3 bg-surface" />
-          <div className="h-4 w-1/2 bg-surface" />
-          <div className="h-24 w-full bg-surface" />
-        </div>
-      </div>
-    );
+    return <ProductDetailSkeleton />;
   }
 
   if (!product) {

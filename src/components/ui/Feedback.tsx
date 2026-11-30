@@ -145,14 +145,32 @@ export function ErrorBanner({
   );
 }
 
-export function SkeletonCardGrid({ count = 4 }: { count?: number }) {
+export function SkeletonCardGrid({ count = 6 }: { count?: number }) {
+  const desktopSpan = (index: number): string => {
+    const pos = index % 6;
+    if (pos === 0) return 'lg:col-span-6';
+    if (pos === 1 || pos === 2) return 'lg:col-span-3';
+    return 'lg:col-span-4';
+  };
+
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div
+      aria-busy="true"
+      aria-live="polite"
+      className="grid grid-cols-2 lg:grid-cols-12 gap-x-4 sm:gap-x-6 gap-y-10"
+    >
       {Array.from({ length: count }).map((_, idx) => (
-        <div key={idx} className="flex flex-col gap-3 animate-pulse">
-          <div className="w-full aspect-[3/4] bg-surface" />
-          <div className="h-4 w-3/4 bg-surface" />
-          <div className="h-3 w-1/3 bg-surface" />
+        <div key={idx} className={clsx('flex flex-col gap-3 animate-pulse', desktopSpan(idx))}>
+          <div className="w-full aspect-[3/4] bg-surface border border-line/60" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="h-3 w-20 bg-surface rounded-[2px]" />
+            <div className="flex gap-1.5">
+              <div className="h-3 w-3 rounded-full bg-surface" />
+              <div className="h-3 w-3 rounded-full bg-surface" />
+            </div>
+          </div>
+          <div className="h-4 w-3/4 bg-surface rounded-[2px]" />
+          <div className="h-3 w-1/3 bg-surface rounded-[2px]" />
         </div>
       ))}
     </div>

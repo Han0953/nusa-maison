@@ -427,17 +427,32 @@
   }
 }
 
-/* Centered Brand Intro Curtain Pre-Paint Guards */
-html:not([data-intro="active"]) .nm-intro-curtain {
+/* Dismissed Announcement Bar Pre-Paint Guard (Zero Flash on Refresh) */
+html[data-announcement-dismissed="1"] .nm-announcement-bar {
   display: none;
 }
 
-html[data-intro="active"] .nm-intro-curtain {
+/* Centered Brand Intro Curtain Pre-Paint Guards */
+html:not([data-intro="active"]):not([data-intro="lifting"]) .nm-intro-curtain {
+  display: none;
+}
+
+html[data-intro="active"] .nm-intro-curtain,
+html[data-intro="lifting"] .nm-intro-curtain {
   display: flex;
 }
 
 html[data-intro="active"] body {
   overflow: hidden;
+}
+
+/* Keep Hero Copy hidden while curtain is closed so it animates smoothly once without flashing */
+html[data-intro="active"] .nm-hero-eyebrow,
+html[data-intro="active"] .nm-hero-title,
+html[data-intro="active"] .nm-hero-sub,
+html[data-intro="active"] .nm-hero-actions {
+  opacity: 0;
+  transform: translateY(22px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

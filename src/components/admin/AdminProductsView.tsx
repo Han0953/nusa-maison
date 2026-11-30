@@ -10,6 +10,7 @@ import { EmptyState, ErrorBanner, PriceTag } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
 import { SegmentedControl } from '@/components/ui/InteractiveControls';
 import { SlideDrawer } from '@/components/ui/Overlays';
+import { AdminTableSkeleton } from '@/components/ui/Skeletons';
 import { MEDIA_MANIFEST } from '@/data/media-manifest';
 import { convertIdrToUsd } from '@/lib/currency';
 import { getProductPrimaryMedia, getProductTotalStock } from '@/lib/repository';
@@ -171,7 +172,7 @@ export function AdminProductsView() {
   };
 
   if (!hydrated) {
-    return <div className="h-64 bg-surface animate-pulse" />;
+    return <AdminTableSkeleton mode="products" />;
   }
 
   return (

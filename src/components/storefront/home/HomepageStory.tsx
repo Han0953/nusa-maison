@@ -39,18 +39,22 @@ export function HomepageStory() {
             return;
           }
 
-          // 1. Hero Entrance Choreography (measured unhurried pacing after intro curtain)
-          const introActive = document.documentElement.getAttribute('data-intro') === 'active';
-          const playHeroEntrance = () => {
-            const heroTargets = gsap.utils.toArray<HTMLElement>(
-              '.nm-hero-eyebrow, .nm-hero-title, .nm-hero-sub, .nm-hero-actions',
-              root
-            );
-            if (heroTargets.length === 0) return;
-            gsap.from(heroTargets, {
-              y: 22,
-              opacity: 0,
-              duration: 0.92,
+          // 1. Hero Entrance Choreography (synchronized cleanly with lifting intro curtain, zero pre-flash)
+          const introAttr = document.documentElement.getAttribute('data-intro');
+          const introActive = introAttr === 'active' || introAttr === 'lifting';
+          const heroTargets = gsap.utils.toArray<HTMLElement>(
+            '.nm-hero-eyebrow, .nm-hero-title, .nm-hero-sub, .nm-hero-actions',
+            root
+          );
+
+          let heroPlayed = false;
+          const revealHeroTargets = () => {
+            if (heroPlayed || heroTargets.length === 0) return;
+            heroPlayed = true;
+            gsap.to(heroTargets, {
+              y: 0,
+              opacity: 1,
+              duration: 0.95,
               stagger: 0.09,
               ease: 'power3.out',
               clearProps: 'transform,opacity',
@@ -59,15 +63,35 @@ export function HomepageStory() {
 
           let cleanupIntroListener: (() => void) | undefined;
           if (introActive) {
-            const onIntroDone = () => {
-              playHeroEntrance();
+            if (heroTargets.length > 0) {
+              gsap.set(heroTargets, { y: 22, opacity: 0 });
+            }
+            const onIntroLift = () => {
+              revealHeroTargets();
+            };
+            const onIntroComplete = () => {
+              revealHeroTargets();
               ScrollTrigger.refresh();
             };
-            window.addEventListener('nusa:intro-complete', onIntroDone, { once: true });
-            cleanupIntroListener = () =>
-              window.removeEventListener('nusa:intro-complete', onIntroDone);
-          } else {
-            playHeroEntrance();
+            window.addEventListener('nusa:intro-lift', onIntroLift, { once: true });
+            window.addEventListener('nusa:intro-complete', onIntroComplete, { once: true });
+            cleanupIntroListener = () => {
+              window.removeEventListener('nusa:intro-lift', onIntroLift);
+              window.removeEventListener('nusa:intro-complete', onIntroComplete);
+            };
+          } else if (heroTargets.length > 0) {
+            gsap.fromTo(
+              heroTargets,
+              { y: 20, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.92,
+                stagger: 0.09,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              }
+            );
           }
 
           // 2. Signature Move: The Loom Thread Seam

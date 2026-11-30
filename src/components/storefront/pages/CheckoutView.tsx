@@ -10,6 +10,7 @@ import { useAppRouter } from '@/components/adapters/navigation';
 import { Button } from '@/components/ui/Button';
 import { EmptyState, ErrorBanner, PriceTag } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
+import { CheckoutSkeleton } from '@/components/ui/Skeletons';
 import {
   DURATIONS,
   EASE_OUT_EDITORIAL,
@@ -154,11 +155,7 @@ export function CheckoutView() {
   };
 
   if (!hydrated) {
-    return (
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 py-12">
-        <div className="h-64 bg-surface animate-pulse" />
-      </div>
-    );
+    return <CheckoutSkeleton />;
   }
 
   if (lines.length === 0) {

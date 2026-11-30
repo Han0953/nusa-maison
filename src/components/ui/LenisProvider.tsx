@@ -24,8 +24,20 @@ export function LenisProvider() {
   const pathname = useAppPathname();
   const { activeOverlay } = useOverlayUI();
   const lenisRef = useRef<Lenis | null>(null);
+  const overlayTypeRef = useRef(activeOverlay.type);
+
+  const isAdminRoute = pathname.startsWith('/admin');
 
   useEffect(() => {
+    overlayTypeRef.current = activeOverlay.type;
+  }, [activeOverlay.type]);
+
+  useEffect(() => {
+    if (isAdminRoute) {
+      lenisRef.current = null;
+      return;
+    }
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       lenisRef.current = null;
@@ -66,9 +78,9 @@ export function LenisProvider() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [isAdminRoute]);
 
-  // Fall back to standard scroll when prefers-reduced-motion prevents Lenis instantiation
+  // Fallback scroll listener when Lenis is inactive (reduced motion or /admin)
   useEffect(() => {
     const handleFallbackScrollTo = (event: Event) => {
       if (lenisRef.current) return;
@@ -97,14 +109,25 @@ export function LenisProvider() {
     }
   }, [activeOverlay.type]);
 
-  // Refresh ScrollTrigger & scroll cleanly when changing route
+  // Immediately kill residual Lenis momentum and reset to top on every route change
   useEffect(() => {
     const lenis = lenisRef.current;
     if (lenis) {
+      lenis.stop();
+      lenis.scrollTo(0, { immediate: true, force: true });
       lenis.resize();
+      if (overlayTypeRef.current === 'none') {
+        lenis.start();
+      }
+    } else if (!isAdminRoute) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    ScrollTrigger.refresh();
-  }, [pathname]);
+
+    const raf = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [pathname, isAdminRoute]);
 
   return null;
 }

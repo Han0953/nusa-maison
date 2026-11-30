@@ -33,7 +33,7 @@ async function assertNoHorizontalOverflow(page: Page) {
 }
 
 async function waitForIntroSettled(page: Page) {
-  await expect(page.locator('html')).not.toHaveAttribute('data-intro', 'active', {
+  await expect(page.locator('.nm-intro-curtain')).toBeHidden({
     timeout: 6500,
   });
 }
@@ -59,6 +59,17 @@ test.describe('NUSA MAISON Full Verification', () => {
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.locator('html')).not.toHaveAttribute('data-intro', 'active');
     await expect(page.locator('.nm-intro-curtain')).toBeHidden();
+
+    // Dismiss Announcement Bar and verify reload keeps it hidden with zero flash
+    const announcementBar = page.locator('.nm-announcement-bar');
+    if (await announcementBar.isVisible()) {
+      await announcementBar.getByRole('button', { name: /Tutup/i }).click();
+      await expect(announcementBar).toBeHidden();
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('data-announcement-dismissed', '1');
+      await expect(announcementBar).toBeHidden();
+      await page.waitForLoadState('networkidle');
+    }
 
     // Confirm zero "Bab I / Bab II / Bab III / Chapter" copy remains on storefront home
     await expect(page.locator('h1')).toContainText('Arsitektur Kain Nusantara');
@@ -131,9 +142,14 @@ test.describe('NUSA MAISON Full Verification', () => {
     await header.getByRole('button', { name: /Language: EN/i }).click();
     await header.getByRole('button', { name: /Mata uang: USD/i }).click();
 
-    // 4. Collections + Audited Typography + Custom Dropdown Sort
-    await page.getByRole('link', { name: 'Lihat Koleksi Musim Ini' }).first().click();
+    // 4. Mid-scroll route change resets scroll position to 0 without residual Lenis momentum
+    await page.mouse.wheel(0, 900);
+    await page.waitForTimeout(120);
+    await header.getByRole('link', { name: 'Koleksi' }).first().click();
     await page.waitForURL('**/collections');
+    await page.waitForTimeout(500);
+    const collectionsScrollY = await page.evaluate(() => window.scrollY);
+    expect(collectionsScrollY).toBe(0);
     await expect(page.locator('h1')).toContainText('Koleksi');
 
     await page.getByRole('combobox', { name: /Urutkan/i }).click();
@@ -262,12 +278,22 @@ test.describe('NUSA MAISON Full Verification', () => {
     await page.getByRole('button', { name: 'Masuk ke CMS' }).click();
     await expect(page.getByRole('alert')).toBeVisible();
 
-    // 3. Valid env login opens /admin
+    // 3. Valid env login opens /admin with fixed sidebar & header + inner scrollable main
     await page.getByLabel('Kata Sandi', { exact: true }).fill(ADMIN_PASSWORD);
     await page.getByRole('button', { name: 'Masuk ke CMS' }).click();
     await page.waitForURL('**/admin');
     await expect(page.locator('h1')).toContainText('Ringkasan');
     await page.waitForTimeout(750);
+    const adminHeaderBefore = await page.locator('header').boundingBox();
+    await page.locator('[data-testid="admin-scroll-area"]').evaluate((el) => {
+      el.scrollTop = 200;
+    });
+    const adminHeaderAfter = await page.locator('header').boundingBox();
+    expect(adminHeaderBefore?.y).toBe(0);
+    expect(adminHeaderAfter?.y).toBe(0);
+    await page.locator('[data-testid="admin-scroll-area"]').evaluate((el) => {
+      el.scrollTop = 0;
+    });
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'admin-dashboard.png') });
 
     // 4. Edit homepage hero headline & verify live on /
@@ -298,11 +324,42 @@ test.describe('NUSA MAISON Full Verification', () => {
 
     // 7. Logout & confirm /admin redirects back to /admin/login
     await page.goto('/admin', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Keluar' }).click();
+    await page.locator('aside').getByRole('button', { name: 'Keluar' }).click();
     await page.waitForURL('**/admin/login**');
 
     await page.goto('/admin/products', { waitUntil: 'networkidle' });
     await page.waitForURL('**/admin/login**');
+
+    expect(errors).toEqual([]);
+    await context.close();
+  });
+
+  test('Mobile 390x844 CMS bottom dock bar, fixed header, inner scroll, and zero overflow', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    const errors = trackErrors(page);
+
+    await page.goto('/admin/login', { waitUntil: 'networkidle' });
+    await page.getByLabel('Email Admin', { exact: true }).fill(ADMIN_EMAIL);
+    await page.getByLabel('Kata Sandi', { exact: true }).fill(ADMIN_PASSWORD);
+    await page.getByRole('button', { name: 'Masuk ke CMS' }).click();
+    await page.waitForURL('**/admin');
+    await expect(page.locator('h1')).toContainText('Ringkasan');
+
+    // Bottom dock bar must be visible on mobile
+    const mobileDock = page.locator('[data-testid="admin-mobile-dock"]');
+    await expect(mobileDock).toBeVisible();
+    await assertNoHorizontalOverflow(page);
+    await page.waitForTimeout(650);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'admin-mobile-dock.png') });
+
+    // Tap Produk in mobile dock bar and verify navigation + zero overflow
+    await mobileDock.getByRole('link', { name: 'Produk' }).click();
+    await page.waitForURL('**/admin/products');
+    await expect(page.locator('h1')).toContainText('Produk');
+    await assertNoHorizontalOverflow(page);
 
     expect(errors).toEqual([]);
     await context.close();

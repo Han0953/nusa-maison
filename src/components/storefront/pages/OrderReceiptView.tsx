@@ -8,6 +8,7 @@ import { AppLink } from '@/components/adapters/AppLink';
 import { Button } from '@/components/ui/Button';
 import { BrandWordmark } from '@/components/ui/BrandMark';
 import { EmptyState, OrderStatusBadge } from '@/components/ui/Feedback';
+import { ReceiptSkeleton } from '@/components/ui/Skeletons';
 import { formatMoney } from '@/lib/currency';
 import { DURATIONS, EASE_OUT_EDITORIAL, pageEnterVariants } from '@/lib/motion';
 import { useDemoStore } from '@/lib/store';
@@ -24,11 +25,7 @@ export function OrderReceiptView({ orderNumber }: { orderNumber: string }) {
   );
 
   if (!hydrated && !order) {
-    return (
-      <div className="mx-auto max-w-[820px] px-4 sm:px-6 py-16">
-        <div className="h-72 bg-surface animate-pulse" />
-      </div>
-    );
+    return <ReceiptSkeleton />;
   }
 
   if (!order) {

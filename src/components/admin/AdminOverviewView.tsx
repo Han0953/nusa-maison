@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useMemo } from 'react';
 import { AppLink } from '@/components/adapters/AppLink';
 import { EmptyState, OrderStatusBadge, StatusBadge } from '@/components/ui/Feedback';
+import { AdminOverviewSkeleton } from '@/components/ui/Skeletons';
 import { formatMoney } from '@/lib/currency';
 import { EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { getLowStockVariants, getPublishedProducts } from '@/lib/repository';
@@ -36,16 +37,7 @@ export function AdminOverviewView() {
   );
 
   if (!hydrated) {
-    return (
-      <div className="flex flex-col gap-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-24 bg-surface animate-pulse" />
-          ))}
-        </div>
-        <div className="h-56 bg-surface animate-pulse" />
-      </div>
-    );
+    return <AdminOverviewSkeleton />;
   }
 
   const metrics = [

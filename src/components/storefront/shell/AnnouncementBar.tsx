@@ -44,7 +44,7 @@ export function AnnouncementBar() {
   const href = state.cms.announcementBar.href;
 
   return (
-    <div className="bg-surface border-b border-line text-ink">
+    <div className="nm-announcement-bar bg-surface border-b border-line text-ink">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 min-h-9 py-1.5 flex items-center justify-between gap-3">
         <div className="flex-1 text-left sm:text-center text-xs text-ink-muted tracking-[0.02em]">
           {href ? (
@@ -61,6 +61,7 @@ export function AnnouncementBar() {
           onClick={() => {
             try {
               sessionStorage.setItem(DISMISS_KEY, '1');
+              document.documentElement.setAttribute('data-announcement-dismissed', '1');
             } catch {
               // Ignore
             }

@@ -8,6 +8,7 @@ import { ErrorBanner, StatusBadge } from '@/components/ui/Feedback';
 import { SelectField, TextField } from '@/components/ui/FormFields';
 import { SegmentedControl } from '@/components/ui/InteractiveControls';
 import { ModalDialog } from '@/components/ui/Overlays';
+import { AdminFormSectionsSkeleton } from '@/components/ui/Skeletons';
 import { DURATIONS, EASE_OUT_EDITORIAL } from '@/lib/motion';
 import {
   resetDemoDataAction,
@@ -34,7 +35,7 @@ export function AdminSettingsView() {
   const reducedMotion = Boolean(useReducedMotion());
 
   if (!hydrated) {
-    return <div className="h-64 bg-surface animate-pulse" />;
+    return <AdminFormSectionsSkeleton sections={4} />;
   }
 
   const handleSaveSettings = (e: React.FormEvent) => {

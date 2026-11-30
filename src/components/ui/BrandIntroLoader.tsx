@@ -7,8 +7,20 @@ import { BrandMonogram } from '@/components/ui/BrandMark';
 
 gsap.registerPlugin(useGSAP);
 
+let liftEventSent = false;
+
+function signalIntroLift() {
+  if (typeof document === 'undefined' || liftEventSent) return;
+  liftEventSent = true;
+  if (document.documentElement.getAttribute('data-intro') === 'active') {
+    document.documentElement.setAttribute('data-intro', 'lifting');
+  }
+  window.dispatchEvent(new CustomEvent('nusa:intro-lift'));
+}
+
 function finishIntroState() {
   if (typeof document === 'undefined') return;
+  signalIntroLift();
   document.documentElement.removeAttribute('data-intro');
   window.dispatchEvent(new CustomEvent('nusa:intro-complete'));
 }
@@ -24,6 +36,8 @@ export function BrandIntroLoader() {
       if (document.documentElement.getAttribute('data-intro') !== 'active') {
         return;
       }
+
+      liftEventSent = false;
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
@@ -81,11 +95,15 @@ export function BrandIntroLoader() {
           curtain,
           {
             clipPath: 'inset(0% 0% 100% 0%)',
-            duration: 0.72,
+            duration: 0.74,
             ease: 'power4.inOut',
           },
           1.15
-        );
+        )
+        // Fire Hero entrance smoothly as the curtain sweeps upward (zero visible flash before reveal)
+        .add(() => {
+          signalIntroLift();
+        }, 1.32);
     },
     { scope: curtainRef }
   );

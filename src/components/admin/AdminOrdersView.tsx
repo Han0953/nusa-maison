@@ -7,6 +7,7 @@ import { AppImage } from '@/components/adapters/AppImage';
 import { EmptyState, OrderStatusBadge } from '@/components/ui/Feedback';
 import { SelectField } from '@/components/ui/FormFields';
 import { SlideDrawer } from '@/components/ui/Overlays';
+import { AdminTableSkeleton } from '@/components/ui/Skeletons';
 import { formatMoney } from '@/lib/currency';
 import { SPRING_PILL } from '@/lib/motion';
 import { setOrderStatusAction, useDemoStore } from '@/lib/store';
@@ -43,7 +44,7 @@ export function AdminOrdersView() {
   );
 
   if (!hydrated) {
-    return <div className="h-64 bg-surface animate-pulse" />;
+    return <AdminTableSkeleton mode="orders" />;
   }
 
   return (

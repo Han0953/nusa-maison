@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { ErrorBanner, StatusBadge } from '@/components/ui/Feedback';
 import { SelectField, TextAreaField, TextField } from '@/components/ui/FormFields';
 import { SegmentedControl } from '@/components/ui/InteractiveControls';
+import { AdminFormSectionsSkeleton } from '@/components/ui/Skeletons';
 import { MEDIA_MANIFEST } from '@/data/media-manifest';
 import { DURATIONS, EASE_OUT_EDITORIAL } from '@/lib/motion';
 import { updateCmsAction, upsertLookbookAction, useDemoStore } from '@/lib/store';
@@ -27,7 +28,7 @@ export function AdminContentView() {
   const reducedMotion = Boolean(useReducedMotion());
 
   if (!hydrated) {
-    return <div className="h-64 bg-surface animate-pulse" />;
+    return <AdminFormSectionsSkeleton sections={3} />;
   }
 
   const handleSave = (e: React.FormEvent) => {
