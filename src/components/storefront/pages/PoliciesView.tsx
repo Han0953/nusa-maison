@@ -1,0 +1,72 @@
+'use client';
+
+import { usePreferences } from '@/providers/AppProviders';
+
+export function PoliciesView() {
+  const { locale, t } = usePreferences();
+
+  const sections = [
+    {
+      id: 'pengiriman',
+      title: locale === 'en' ? 'Insured Shipping' : 'Pengiriman Berasuransi',
+      body:
+        locale === 'en'
+          ? 'Orders placed within the seasonal archive ship inside unbleached cotton dust bags and recycled archival cartons. Standard insured courier takes 2 to 4 business days across Indonesia (complimentary above Rp 4.500.000 / $290). Express white-glove delivery is available for priority same-day dispatch within Jakarta.'
+          : 'Setiap pesanan dikemas dalam kantong pelindung katun mentah dan kotak arsip daur ulang. Kurir standar berasuransi memakan waktu 2 sampai 4 hari kerja (gratis di atas Rp 4.500.000 / $290). Layanan Ekspres White-Glove tersedia untuk pengantaran prioritas di hari yang sama untuk area Jabodetabek.',
+    },
+    {
+      id: 'retur',
+      title: locale === 'en' ? 'Returns & Size Exchanges' : 'Retur & Penukaran Ukuran',
+      body:
+        locale === 'en'
+          ? 'Unworn garments with original woven atelier tags attached may be exchanged for an alternate size or returned within 14 days of delivery. Please inspect measurements inside Garment Measurements on each product page prior to ordering.'
+          : 'Busana yang belum pernah dipakai dengan label tenun atelier masih terpasang dapat ditukar ukurannya atau dikembalikan dalam 14 hari sejak barang diterima. Periksa tabel Panduan Ukuran pada tiap halaman produk sebelum memesan.',
+    },
+    {
+      id: 'privasi',
+      title: locale === 'en' ? 'Data Privacy (Phase 1 Demo Scope)' : 'Privasi Data (Cakupan Demo Fase 1)',
+      body:
+        locale === 'en'
+          ? 'In this Phase 1 demonstration deployment on Vercel, checkout entries, shopping bag contents, and CMS edits remain strictly inside your own browser localStorage and are never transmitted to an external database.'
+          : 'Pada rilis demo Fase 1 di Vercel ini, data formulir checkout, isi tas belanja, serta suntingan CMS hanya tersimpan di localStorage peramban Anda sendiri dan tidak dikirim ke database eksternal.',
+    },
+    {
+      id: 'syarat',
+      title: locale === 'en' ? 'Terms of Template Use' : 'Syarat & Ketentuan Demo',
+      body:
+        locale === 'en'
+          ? 'Simulated checkout orders generate local receipt reference numbers for preview purposes only; no card, QRIS, or bank charge occurs in Phase 1.'
+          : 'Pesanan simulasi pada halaman checkout hanya menerbitkan tanda terima referensi lokal untuk keperluan evaluasi template; tidak ada penagihan kartu, QRIS, maupun transfer bank nyata pada Fase 1.',
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 flex flex-col gap-12">
+      <header className="border-b border-line pb-8 flex flex-col gap-3">
+        <p className="t-meta uppercase text-accent">NUSA MAISON</p>
+        <h1 className="t-display text-ink">{t('navPolicies')}</h1>
+      </header>
+
+      <nav aria-label="Daftar Kebijakan" className="flex flex-wrap gap-3 border-b border-line pb-6">
+        {sections.map((sec) => (
+          <a
+            key={sec.id}
+            href={`#${sec.id}`}
+            className="min-h-10 px-3.5 py-2 border border-control rounded-[2px] text-xs font-medium text-ink hover:bg-surface inline-flex items-center"
+          >
+            {sec.title}
+          </a>
+        ))}
+      </nav>
+
+      <div className="flex flex-col gap-12">
+        {sections.map((sec) => (
+          <section key={sec.id} id={sec.id} className="scroll-mt-24 flex flex-col gap-3 border-b border-line pb-10">
+            <h2 className="t-title text-ink">{sec.title}</h2>
+            <p className="t-body text-ink-muted">{sec.body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

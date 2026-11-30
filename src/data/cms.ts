@@ -68,7 +68,7 @@ export const SEED_CMS: CmsHomepageConfig = {
       en: 'Constructed for Quiet Longevity',
     },
     body: {
-      id: 'Temukan catatan asal serat, ukuran terperinci tiap potongan, serta panduan perawatan kain alami di ruang arsip kami.',
+      id: 'Tinjau catatan asal serat, ukuran terperinci tiap potongan, serta panduan perawatan kain alami di ruang arsip kami.',
       en: 'Review fiber provenance notes, exact garment measurements, and long-term care guidance across the seasonal archive.',
     },
     ctaLabel: {

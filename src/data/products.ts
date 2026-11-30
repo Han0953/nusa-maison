@@ -456,7 +456,7 @@ export const SEED_PRODUCTS: Product[] = [
     featured: false,
     description: {
       id: 'Tunik panjang selutut dengan kerah bulat rata leher, plaket kancing tersembunyi penuh, serta belahan tinggi di kedua sisi untuk jatuhan ringan. Menggunakan sutra alam Garut tanpa proses pemutihan kimia sehingga warna gading hangat dan bintik serat alaminya tetap utuh. Mudah dipadukan di bawah jaket tailoring maupun berdiri sendiri bersama celana lurus.',
-      en: 'Knee-length tunic with a flush jewel neckline, concealed full-length placket, and tall side slits for effortless movement. Woven from unbleached Garut raw silk that retains its warm natural ivory tone and organic slub character. Layers cleanly beneath tailored outerwear or pairs directly with straight trousers.',
+      en: 'Knee-length tunic with a flush jewel neckline, concealed full-length placket, and tall side slits for unrestricted movement. Woven from unbleached Garut raw silk that retains its warm natural ivory tone and organic slub character. Layers cleanly beneath tailored outerwear or pairs directly with straight trousers.',
     },
     composition: {
       id: '100% sutra alam Garut (175 gsm) tanpa pemutih.',
