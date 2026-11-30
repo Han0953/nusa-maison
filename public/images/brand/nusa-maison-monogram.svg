@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="NUSA MAISON Monogram">
+  <rect x="4" y="4" width="56" height="56" stroke="currentColor" stroke-width="1.25"/>
+  <path d="M16 46V18L32 42V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M32 46V18L40 31L48 18V46" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <line x1="16" y1="51.5" x2="48" y2="51.5" stroke="#8C4A27" stroke-width="1.25"/>
+</svg>
