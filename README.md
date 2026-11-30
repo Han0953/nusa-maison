@@ -1,33 +1,81 @@
 # NUSA MAISON
 
-Template e-commerce luxury fashion dwibahasa (`ID` / `EN`), dua mata uang (`IDR` / `USD`), dan dua tema (`Kapur` / `Jelaga`) beserta Admin CMS yang siap di-deploy ke Vercel tanpa setup database eksternal (Fase 1), dan siap dimigrasikan ke **Laravel 11/12 + Inertia.js + React + TypeScript** (Fase 2).
+Platform digital flagship dan etalase resmi untuk **NUSA MAISON**, rumah mode atelier kontemporer Indonesia. Aplikasi ini menggabungkan pengalaman editorial berbasis scroll, peta interaktif 3D Atelier Kemang, lookbook dengan titik sorot produk, katalog dan detail busana, alur checkout butik, serta Admin CMS terintegrasi.
 
-Seluruh spesifikasi arsitektur, desain, animasi, keamanan, dan migrasi terdokumentasi lengkap di folder [`agent/`](./agent/AGENT.md).
+## Fitur Utama
 
-## Menjalankan di Lokal
+- **Storefront Editorial & Penceritaan Visual**: Halaman utama dengan koreografi scroll berbasis GSAP, Motion, dan Lenis smooth scrolling.
+- **Peta Atelier 3D**: Visualisasi interaktif 3D untuk lokasi Atelier Kemang menggunakan Three.js.
+- **Lookbook Interaktif**: Eksplorasi koleksi dengan pin produk interaktif yang terhubung langsung ke detail busana.
+- **Katalog, Detail Produk & Checkout**: Penyaringan kategori koleksi, pemilihan varian ukuran, panduan ukuran, laci tas belanja, checkout butik, hingga tanda terima pesanan (`/orders/[orderNumber]`).
+- **Dwibahasa & Multi-Mata Uang**: Dukungan bahasa Indonesia (`ID`) dan Inggris (`EN`), serta konversi mata uang `IDR` dan `USD`.
+- **Tema Ganda**: Mode terang (`Kapur`) dan mode gelap (`Jelaga`) dengan transisi tema yang halus.
+- **Admin CMS**: Panel pengelolaan produk, konten halaman, pesanan, dan pengaturan toko pada `/admin` dengan autentikasi sesi berbasis server.
 
-1. Salin `.env.example` menjadi `.env.local` dan isi `ADMIN_EMAIL`, `ADMIN_PASSWORD`, serta `AUTH_SECRET` acak:
-   ```bash
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   ```
-2. Pasang dependensi dan jalankan server pengembangan:
-   ```bash
-   npm install
-   npm run dev
-   ```
-3. Buka `http://localhost:3000` untuk storefront atau `http://localhost:3000/admin/login` untuk Admin CMS.
+## Teknologi yang Digunakan
 
-## Verifikasi & Audit
+- **Framework**: Next.js 16 (App Router), React 19, TypeScript 5
+- **Styling & UI**: Tailwind CSS v4, `@phosphor-icons/react`
+- **Animasi & 3D**: GSAP (`@gsap/react`), Motion, Lenis, Three.js
+- **Validasi**: Zod
+- **Pengujian**: Playwright (`test:e2e`)
+
+## Struktur Rute
+
+- `/` : Beranda editorial NUSA MAISON
+- `/collections` & `/collections/[category]` : Katalog koleksi busana
+- `/products/[slug]` : Halaman detail produk & varian
+- `/lookbook` : Lookbook editorial interaktif
+- `/atelier` : Profil atelier & informasi kunjungan
+- `/policies` : Kebijakan layanan, pengiriman, dan perawatan busana
+- `/checkout` : Halaman checkout pesanan
+- `/orders/[orderNumber]` : Tanda terima pesanan butik
+- `/admin` : Dashboard Admin CMS (`/admin/products`, `/admin/orders`, `/admin/content`, `/admin/settings`, `/admin/login`)
+
+## Menjalankan Proyek Secara Lokal
+
+### 1. Prasyarat
+
+- Node.js `>= 20`
+- Package manager (`pnpm` atau `npm`)
+
+### 2. Instalasi Dependensi
 
 ```bash
-npm run typecheck
-npm run lint
-npm run audit:assets
-npm run audit:copy
-npm run build
-npm run test:e2e
+pnpm install
 ```
 
-## Mode Demo Vercel & Reset Data
+### 3. Konfigurasi Environment
 
-Pada Fase 1, perubahan produk, konten beranda, lookbook, promo, keranjang belanja, dan pesanan simulasi checkout disimpan di `localStorage` peramban (`nusa_maison_demo_v1`) karena filesystem runtime Vercel bersifat *read-only*. Gunakan tombol **Reset Data Demo** di `/admin/settings` untuk mengembalikan seluruh data ke seed awal.
+Salin file `.env.example` menjadi `.env.local`, lalu isi variabel yang dibutuhkan untuk akses Admin CMS:
+
+```env
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+AUTH_SECRET=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+> Variabel `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `AUTH_SECRET` hanya berjalan di sisi server dan tidak boleh diberi awalan `NEXT_PUBLIC_`.
+
+### 4. Jalankan Server Pengembangan
+
+```bash
+pnpm dev
+```
+
+Buka `http://localhost:3000` di browser.
+
+## Daftar Perintah
+
+| Perintah | Deskripsi |
+| --- | --- |
+| `pnpm dev` | Menjalankan server development Next.js |
+| `pnpm build` | Membangun aplikasi untuk produksi |
+| `pnpm start` | Menjalankan hasil build produksi |
+| `pnpm typecheck` | Memeriksa tipe TypeScript (`tsc --noEmit`) |
+| `pnpm lint` | Menjalankan pemeriksaan ESLint |
+| `pnpm convert:webp` | Mengonversi aset gambar ke format `.webp` |
+| `pnpm audit:assets` | Memeriksa kelengkapan dan format aset gambar |
+| `pnpm audit:copy` | Memeriksa konsistensi copywriting |
+| `pnpm test:e2e` | Menjalankan pengujian end-to-end dengan Playwright |
